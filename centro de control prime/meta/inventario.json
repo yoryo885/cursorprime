@@ -1,7 +1,7 @@
 {
   "version": 1,
   "nombre": "Centro de control prime",
-  "generado_at": "2026-07-09T16:24:46.480238+00:00",
+  "generado_at": "2026-08-08T19:42:03.574657+00:00",
   "resumen": {
     "analisis": 3,
     "radar_corridas": 3,
@@ -18,10 +18,10 @@
     "skills_generadas": 13,
     "skills_instaladas": 0,
     "proyectos_activos": 9,
-    "carpetas_total": 15,
+    "carpetas_total": 18,
     "modulos_hecho": 6,
     "modulos_parcial": 10,
-    "clientes_total": 4,
+    "clientes_total": 5,
     "analisis_live": 1,
     "radar_semana_ok": "2026w27"
   },
@@ -605,7 +605,8 @@
         "clinica-sol",
         "demo-kerkus",
         "empanadas-don-pedro",
-        "ferreteria-central"
+        "ferreteria-central",
+        "vertice-pro"
       ]
     },
     {
@@ -748,6 +749,18 @@
       ]
     },
     {
+      "nombre": "proyecto landing",
+      "path": "proyecto landing",
+      "tipo": "otro",
+      "has_cli": false,
+      "subcarpetas": [
+        "copy",
+        "preview",
+        "scripts",
+        "shopify"
+      ]
+    },
+    {
       "nombre": "proyectos-top3",
       "path": "proyectos-top3",
       "tipo": "producto",
@@ -757,12 +770,33 @@
         "02-wasap-pymes",
         "03-presencia-digital"
       ]
+    },
+    {
+      "nombre": "sitio-pdf",
+      "path": "sitio-pdf",
+      "tipo": "otro",
+      "has_cli": true,
+      "subcarpetas": [
+        "data",
+        "logs",
+        "meta",
+        "src"
+      ]
+    },
+    {
+      "nombre": "vertice-pro-preview",
+      "path": "vertice-pro-preview",
+      "tipo": "otro",
+      "has_cli": false,
+      "subcarpetas": [
+        "assets"
+      ]
     }
   ],
   "modulos": [
     {
       "id": "router",
-      "nombre": "Router + skills",
+      "nombre": "Enrutador + habilidades",
       "carpeta": "router.py",
       "grupo": "core",
       "capa": "creador",
@@ -813,7 +847,7 @@
     },
     {
       "id": "project_lens",
-      "nombre": "Project Lens (profundo)",
+      "nombre": "Lente de proyecto (profundo)",
       "carpeta": "project_lens",
       "grupo": "investigacion",
       "capa": "creador",
@@ -822,7 +856,7 @@
       "hecho_count": 1,
       "checks_total": 1,
       "pendientes": [
-        "Web real (--no-mock-web + Playwright)"
+        "Búsqueda web real (--no-mock-web + Playwright)"
       ]
     },
     {
@@ -839,7 +873,7 @@
     },
     {
       "id": "skills",
-      "nombre": "Creador de skills",
+      "nombre": "Creador de habilidades",
       "carpeta": "creador de skills",
       "grupo": "meta",
       "capa": "creador",
@@ -863,7 +897,7 @@
     },
     {
       "id": "marketing_audit",
-      "nombre": "Marketing Audit",
+      "nombre": "Auditoría de marketing",
       "carpeta": "marketing-audit",
       "grupo": "comercial",
       "capa": "producto",
@@ -872,14 +906,14 @@
       "hecho_count": 2,
       "checks_total": 2,
       "pendientes": [
-        "PDF --pdf",
-        "Audit URL real (MOCK_FETCH=false)",
-        "Outreach automático"
+        "Informe PDF (--pdf)",
+        "Auditoría con URL real (MOCK_FETCH=false)",
+        "Contacto automático"
       ]
     },
     {
       "id": "clientes",
-      "nombre": "Capa clientes",
+      "nombre": "Clientes",
       "carpeta": "clientes",
       "grupo": "comercial",
       "capa": "producto",
@@ -893,7 +927,7 @@
     },
     {
       "id": "embudo",
-      "nombre": "Embudo comercial HTML",
+      "nombre": "Embudo comercial",
       "carpeta": "proyectos-top3",
       "grupo": "comercial",
       "capa": "producto",
@@ -902,8 +936,8 @@
       "hecho_count": 2,
       "checks_total": 2,
       "pendientes": [
-        "Propuesta HTML auto desde pipeline",
-        "Deploy web real"
+        "Propuesta HTML automática desde pipeline",
+        "Despliegue web real"
       ]
     },
     {
@@ -918,7 +952,7 @@
       "checks_total": 1,
       "pendientes": [
         "API Meta",
-        "Webhook live",
+        "Webhook en vivo",
         "1 piloto"
       ]
     },
@@ -933,8 +967,8 @@
       "hecho_count": 1,
       "checks_total": 1,
       "pendientes": [
-        "HTML deploy",
-        "Google Business Profile"
+        "Despliegue HTML",
+        "Perfil de Google Business"
       ]
     },
     {
@@ -948,7 +982,7 @@
       "hecho_count": 1,
       "checks_total": 1,
       "pendientes": [
-        "Video Kling API real"
+        "Video con API Kling real"
       ]
     },
     {
@@ -967,7 +1001,7 @@
     },
     {
       "id": "linkedin",
-      "nombre": "LinkedIn ghostwriter",
+      "nombre": "Ghostwriter LinkedIn",
       "carpeta": "linkedin-ghostwriter",
       "grupo": "produccion",
       "capa": "producto",
@@ -986,9 +1020,9 @@
     "falta": 0
   },
   "analisis_ecosistema": {
-    "generado_at": "2026-07-09T16:24:46.479187+00:00",
+    "generado_at": "2026-08-08T19:42:03.573188+00:00",
     "avance_global": 90,
-    "sintesis": "**Creador de proyectos** (8 módulos): 6 listos, 2 parciales — veredicto *avanzado* (avance medio 96%). **Proyectos creados** (8 pipelines): 0 listos, 8 parciales — veredicto *avanzado* (avance medio 85%). Bloqueadores en productos: **Marketing Audit**, **Bot WhatsApp pymes**. Cola lluvia: **12** sin revisar · **7** evaluaciones de ideas.",
+    "sintesis": "**Creador de proyectos** (8 módulos): 6 listos, 2 parciales — veredicto *avanzado* (avance medio 96%). **Proyectos creados** (8 pipelines): 0 listos, 8 parciales — veredicto *avanzado* (avance medio 85%). Bloqueadores en productos: **Auditoría de marketing**, **Bot WhatsApp pymes**. Cola lluvia: **12** sin revisar · **7** evaluaciones de ideas.",
     "capas": [
       {
         "id": "creador",
@@ -1004,7 +1038,7 @@
         "proyectos": [
           {
             "id": "router",
-            "nombre": "Router + skills",
+            "nombre": "Enrutador + habilidades",
             "carpeta": "router.py",
             "grupo": "core",
             "estado": "hecho",
@@ -1055,16 +1089,16 @@
           },
           {
             "id": "project_lens",
-            "nombre": "Project Lens (profundo)",
+            "nombre": "Lente de proyecto (profundo)",
             "carpeta": "project_lens",
             "grupo": "investigacion",
             "estado": "parcial",
             "avance_pct": 85,
             "pendientes": [
-              "Web real (--no-mock-web + Playwright)"
+              "Búsqueda web real (--no-mock-web + Playwright)"
             ],
             "pendientes_n": 1,
-            "diagnostico": "Demo funcional. Falta: Web real (--no-mock-web + Playwright).",
+            "diagnostico": "Demo funcional. Falta: Búsqueda web real (--no-mock-web + Playwright).",
             "prioridad": "media"
           },
           {
@@ -1081,7 +1115,7 @@
           },
           {
             "id": "skills",
-            "nombre": "Creador de skills",
+            "nombre": "Creador de habilidades",
             "carpeta": "creador de skills",
             "grupo": "meta",
             "estado": "hecho",
@@ -1120,15 +1154,15 @@
         "proyectos": [
           {
             "id": "marketing_audit",
-            "nombre": "Marketing Audit",
+            "nombre": "Auditoría de marketing",
             "carpeta": "marketing-audit",
             "grupo": "comercial",
             "estado": "parcial",
             "avance_pct": 85,
             "pendientes": [
-              "PDF --pdf",
-              "Audit URL real (MOCK_FETCH=false)",
-              "Outreach automático"
+              "Informe PDF (--pdf)",
+              "Auditoría con URL real (MOCK_FETCH=false)",
+              "Contacto automático"
             ],
             "pendientes_n": 3,
             "diagnostico": "Avance 85%. 3 tareas abiertas.",
@@ -1136,7 +1170,7 @@
           },
           {
             "id": "clientes",
-            "nombre": "Capa clientes",
+            "nombre": "Clientes",
             "carpeta": "clientes",
             "grupo": "comercial",
             "estado": "parcial",
@@ -1150,17 +1184,17 @@
           },
           {
             "id": "embudo",
-            "nombre": "Embudo comercial HTML",
+            "nombre": "Embudo comercial",
             "carpeta": "proyectos-top3",
             "grupo": "comercial",
             "estado": "parcial",
             "avance_pct": 85,
             "pendientes": [
-              "Propuesta HTML auto desde pipeline",
-              "Deploy web real"
+              "Propuesta HTML automática desde pipeline",
+              "Despliegue web real"
             ],
             "pendientes_n": 2,
-            "diagnostico": "Avance 85%. Pendiente: Propuesta HTML auto desde pipeline · Deploy web real.",
+            "diagnostico": "Avance 85%. Pendiente: Propuesta HTML automática desde pipeline · Despliegue web real.",
             "prioridad": "media"
           },
           {
@@ -1172,7 +1206,7 @@
             "avance_pct": 85,
             "pendientes": [
               "API Meta",
-              "Webhook live",
+              "Webhook en vivo",
               "1 piloto"
             ],
             "pendientes_n": 3,
@@ -1187,11 +1221,11 @@
             "estado": "parcial",
             "avance_pct": 85,
             "pendientes": [
-              "HTML deploy",
-              "Google Business Profile"
+              "Despliegue HTML",
+              "Perfil de Google Business"
             ],
             "pendientes_n": 2,
-            "diagnostico": "Avance 85%. Pendiente: HTML deploy · Google Business Profile.",
+            "diagnostico": "Avance 85%. Pendiente: Despliegue HTML · Perfil de Google Business.",
             "prioridad": "media"
           },
           {
@@ -1202,10 +1236,10 @@
             "estado": "parcial",
             "avance_pct": 85,
             "pendientes": [
-              "Video Kling API real"
+              "Video con API Kling real"
             ],
             "pendientes_n": 1,
-            "diagnostico": "Demo funcional. Falta: Video Kling API real.",
+            "diagnostico": "Demo funcional. Falta: Video con API Kling real.",
             "prioridad": "media"
           },
           {
@@ -1224,7 +1258,7 @@
           },
           {
             "id": "linkedin",
-            "nombre": "LinkedIn ghostwriter",
+            "nombre": "Ghostwriter LinkedIn",
             "carpeta": "linkedin-ghostwriter",
             "grupo": "produccion",
             "estado": "parcial",
@@ -1238,7 +1272,7 @@
           }
         ],
         "bloqueadores": [
-          "Marketing Audit",
+          "Auditoría de marketing",
           "Bot WhatsApp pymes"
         ]
       }
@@ -1257,7 +1291,7 @@
       "proyectos": [
         {
           "id": "router",
-          "nombre": "Router + skills",
+          "nombre": "Enrutador + habilidades",
           "carpeta": "router.py",
           "grupo": "core",
           "estado": "hecho",
@@ -1308,16 +1342,16 @@
         },
         {
           "id": "project_lens",
-          "nombre": "Project Lens (profundo)",
+          "nombre": "Lente de proyecto (profundo)",
           "carpeta": "project_lens",
           "grupo": "investigacion",
           "estado": "parcial",
           "avance_pct": 85,
           "pendientes": [
-            "Web real (--no-mock-web + Playwright)"
+            "Búsqueda web real (--no-mock-web + Playwright)"
           ],
           "pendientes_n": 1,
-          "diagnostico": "Demo funcional. Falta: Web real (--no-mock-web + Playwright).",
+          "diagnostico": "Demo funcional. Falta: Búsqueda web real (--no-mock-web + Playwright).",
           "prioridad": "media"
         },
         {
@@ -1334,7 +1368,7 @@
         },
         {
           "id": "skills",
-          "nombre": "Creador de skills",
+          "nombre": "Creador de habilidades",
           "carpeta": "creador de skills",
           "grupo": "meta",
           "estado": "hecho",
@@ -1373,15 +1407,15 @@
       "proyectos": [
         {
           "id": "marketing_audit",
-          "nombre": "Marketing Audit",
+          "nombre": "Auditoría de marketing",
           "carpeta": "marketing-audit",
           "grupo": "comercial",
           "estado": "parcial",
           "avance_pct": 85,
           "pendientes": [
-            "PDF --pdf",
-            "Audit URL real (MOCK_FETCH=false)",
-            "Outreach automático"
+            "Informe PDF (--pdf)",
+            "Auditoría con URL real (MOCK_FETCH=false)",
+            "Contacto automático"
           ],
           "pendientes_n": 3,
           "diagnostico": "Avance 85%. 3 tareas abiertas.",
@@ -1389,7 +1423,7 @@
         },
         {
           "id": "clientes",
-          "nombre": "Capa clientes",
+          "nombre": "Clientes",
           "carpeta": "clientes",
           "grupo": "comercial",
           "estado": "parcial",
@@ -1403,17 +1437,17 @@
         },
         {
           "id": "embudo",
-          "nombre": "Embudo comercial HTML",
+          "nombre": "Embudo comercial",
           "carpeta": "proyectos-top3",
           "grupo": "comercial",
           "estado": "parcial",
           "avance_pct": 85,
           "pendientes": [
-            "Propuesta HTML auto desde pipeline",
-            "Deploy web real"
+            "Propuesta HTML automática desde pipeline",
+            "Despliegue web real"
           ],
           "pendientes_n": 2,
-          "diagnostico": "Avance 85%. Pendiente: Propuesta HTML auto desde pipeline · Deploy web real.",
+          "diagnostico": "Avance 85%. Pendiente: Propuesta HTML automática desde pipeline · Despliegue web real.",
           "prioridad": "media"
         },
         {
@@ -1425,7 +1459,7 @@
           "avance_pct": 85,
           "pendientes": [
             "API Meta",
-            "Webhook live",
+            "Webhook en vivo",
             "1 piloto"
           ],
           "pendientes_n": 3,
@@ -1440,11 +1474,11 @@
           "estado": "parcial",
           "avance_pct": 85,
           "pendientes": [
-            "HTML deploy",
-            "Google Business Profile"
+            "Despliegue HTML",
+            "Perfil de Google Business"
           ],
           "pendientes_n": 2,
-          "diagnostico": "Avance 85%. Pendiente: HTML deploy · Google Business Profile.",
+          "diagnostico": "Avance 85%. Pendiente: Despliegue HTML · Perfil de Google Business.",
           "prioridad": "media"
         },
         {
@@ -1455,10 +1489,10 @@
           "estado": "parcial",
           "avance_pct": 85,
           "pendientes": [
-            "Video Kling API real"
+            "Video con API Kling real"
           ],
           "pendientes_n": 1,
-          "diagnostico": "Demo funcional. Falta: Video Kling API real.",
+          "diagnostico": "Demo funcional. Falta: Video con API Kling real.",
           "prioridad": "media"
         },
         {
@@ -1477,7 +1511,7 @@
         },
         {
           "id": "linkedin",
-          "nombre": "LinkedIn ghostwriter",
+          "nombre": "Ghostwriter LinkedIn",
           "carpeta": "linkedin-ghostwriter",
           "grupo": "produccion",
           "estado": "parcial",
@@ -1491,22 +1525,22 @@
         }
       ],
       "bloqueadores": [
-        "Marketing Audit",
+        "Auditoría de marketing",
         "Bot WhatsApp pymes"
       ]
     },
     "top_prioridades": [
       {
         "id": "marketing_audit",
-        "nombre": "Marketing Audit",
+        "nombre": "Auditoría de marketing",
         "carpeta": "marketing-audit",
         "grupo": "comercial",
         "estado": "parcial",
         "avance_pct": 85,
         "pendientes": [
-          "PDF --pdf",
-          "Audit URL real (MOCK_FETCH=false)",
-          "Outreach automático"
+          "Informe PDF (--pdf)",
+          "Auditoría con URL real (MOCK_FETCH=false)",
+          "Contacto automático"
         ],
         "pendientes_n": 3,
         "diagnostico": "Avance 85%. 3 tareas abiertas.",
@@ -1521,7 +1555,7 @@
         "avance_pct": 85,
         "pendientes": [
           "API Meta",
-          "Webhook live",
+          "Webhook en vivo",
           "1 piloto"
         ],
         "pendientes_n": 3,
@@ -1545,17 +1579,17 @@
       },
       {
         "id": "embudo",
-        "nombre": "Embudo comercial HTML",
+        "nombre": "Embudo comercial",
         "carpeta": "proyectos-top3",
         "grupo": "comercial",
         "estado": "parcial",
         "avance_pct": 85,
         "pendientes": [
-          "Propuesta HTML auto desde pipeline",
-          "Deploy web real"
+          "Propuesta HTML automática desde pipeline",
+          "Despliegue web real"
         ],
         "pendientes_n": 2,
-        "diagnostico": "Avance 85%. Pendiente: Propuesta HTML auto desde pipeline · Deploy web real.",
+        "diagnostico": "Avance 85%. Pendiente: Propuesta HTML automática desde pipeline · Despliegue web real.",
         "prioridad": "media"
       },
       {
@@ -1566,30 +1600,30 @@
         "estado": "parcial",
         "avance_pct": 85,
         "pendientes": [
-          "HTML deploy",
-          "Google Business Profile"
+          "Despliegue HTML",
+          "Perfil de Google Business"
         ],
         "pendientes_n": 2,
-        "diagnostico": "Avance 85%. Pendiente: HTML deploy · Google Business Profile.",
+        "diagnostico": "Avance 85%. Pendiente: Despliegue HTML · Perfil de Google Business.",
         "prioridad": "media"
       },
       {
         "id": "project_lens",
-        "nombre": "Project Lens (profundo)",
+        "nombre": "Lente de proyecto (profundo)",
         "carpeta": "project_lens",
         "grupo": "investigacion",
         "estado": "parcial",
         "avance_pct": 85,
         "pendientes": [
-          "Web real (--no-mock-web + Playwright)"
+          "Búsqueda web real (--no-mock-web + Playwright)"
         ],
         "pendientes_n": 1,
-        "diagnostico": "Demo funcional. Falta: Web real (--no-mock-web + Playwright).",
+        "diagnostico": "Demo funcional. Falta: Búsqueda web real (--no-mock-web + Playwright).",
         "prioridad": "media"
       },
       {
         "id": "clientes",
-        "nombre": "Capa clientes",
+        "nombre": "Clientes",
         "carpeta": "clientes",
         "grupo": "comercial",
         "estado": "parcial",
@@ -1609,10 +1643,10 @@
         "estado": "parcial",
         "avance_pct": 85,
         "pendientes": [
-          "Video Kling API real"
+          "Video con API Kling real"
         ],
         "pendientes_n": 1,
-        "diagnostico": "Demo funcional. Falta: Video Kling API real.",
+        "diagnostico": "Demo funcional. Falta: Video con API Kling real.",
         "prioridad": "media"
       }
     ],
@@ -1625,7 +1659,7 @@
     }
   },
   "viabilidad_proyectos": {
-    "generado_at": "2026-07-09T16:24:46.480212+00:00",
+    "generado_at": "2026-08-08T19:42:03.574633+00:00",
     "total": 16,
     "capas": [
       {
@@ -1697,7 +1731,8 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/analisis.md"
+            "informe": "centro de control prime/meta/viabilidad/analisis.md",
+            "tema_es": "Investigación de mercado → producto digital (KDP, YouTube)"
           },
           {
             "id": "ideas",
@@ -1794,7 +1829,8 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/ideas.md"
+            "informe": "centro de control prime/meta/viabilidad/ideas.md",
+            "tema_es": "Evaluación de ideas SaaS y proyectos paralelos"
           },
           {
             "id": "lluvia",
@@ -1856,7 +1892,8 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/lluvia.md"
+            "informe": "centro de control prime/meta/viabilidad/lluvia.md",
+            "tema_es": "Lluvia de ideas y automatización de negocios digitales"
           },
           {
             "id": "panel",
@@ -1918,12 +1955,13 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/panel.md"
+            "informe": "centro de control prime/meta/viabilidad/panel.md",
+            "tema_es": "Panel de control y productividad de proyectos"
           },
           {
             "id": "project_lens",
             "slug": "viabilidad-project_lens",
-            "nombre": "Project Lens (profundo)",
+            "nombre": "Lente de proyecto (profundo)",
             "carpeta": "project_lens",
             "capa": "creador",
             "tema": "business viability market analysis tool entrepreneur",
@@ -2015,7 +2053,8 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/project_lens.md"
+            "informe": "centro de control prime/meta/viabilidad/project_lens.md",
+            "tema_es": "Análisis profundo de viabilidad de negocio"
           },
           {
             "id": "prompts",
@@ -2112,12 +2151,13 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/prompts.md"
+            "informe": "centro de control prime/meta/viabilidad/prompts.md",
+            "tema_es": "Plantillas de prompts y pipelines con IA"
           },
           {
             "id": "router",
             "slug": "viabilidad-router",
-            "nombre": "Router + skills",
+            "nombre": "Enrutador + habilidades",
             "carpeta": "router.py",
             "capa": "creador",
             "tema": "cursor ai agent skills automation workflow developer",
@@ -2209,12 +2249,13 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/router.md"
+            "informe": "centro de control prime/meta/viabilidad/router.md",
+            "tema_es": "Enrutador de skills y flujos de trabajo en Cursor"
           },
           {
             "id": "skills",
             "slug": "viabilidad-skills",
-            "nombre": "Creador de skills",
+            "nombre": "Creador de habilidades",
             "carpeta": "creador de skills",
             "capa": "creador",
             "tema": "cursor agent custom skills workflow automation",
@@ -2306,7 +2347,8 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/skills.md"
+            "informe": "centro de control prime/meta/viabilidad/skills.md",
+            "tema_es": "Skills personalizadas para agentes Cursor"
           }
         ]
       },
@@ -2322,7 +2364,7 @@
           {
             "id": "clientes",
             "slug": "viabilidad-clientes",
-            "nombre": "Capa clientes",
+            "nombre": "Clientes",
             "carpeta": "clientes",
             "capa": "producto",
             "tema": "digital agency client onboarding local business",
@@ -2377,7 +2419,8 @@
               }
             ],
             "web": [],
-            "informe": "centro de control prime/meta/viabilidad/clientes.md"
+            "informe": "centro de control prime/meta/viabilidad/clientes.md",
+            "tema_es": "Onboarding de clientes para agencia digital"
           },
           {
             "id": "contenido",
@@ -2474,12 +2517,13 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/contenido.md"
+            "informe": "centro de control prime/meta/viabilidad/contenido.md",
+            "tema_es": "Contenido con IA: YouTube faceless y automatización"
           },
           {
             "id": "embudo",
             "slug": "viabilidad-embudo",
-            "nombre": "Embudo comercial HTML",
+            "nombre": "Embudo comercial",
             "carpeta": "proyectos-top3",
             "capa": "producto",
             "tema": "sales funnel local business marketing audit proposal",
@@ -2541,7 +2585,8 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/embudo.md"
+            "informe": "centro de control prime/meta/viabilidad/embudo.md",
+            "tema_es": "Embudo comercial: informe → propuesta → web → WhatsApp"
           },
           {
             "id": "libros",
@@ -2638,12 +2683,13 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/libros.md"
+            "informe": "centro de control prime/meta/viabilidad/libros.md",
+            "tema_es": "Libros y resúmenes KDP + nichos YouTube"
           },
           {
             "id": "linkedin",
             "slug": "viabilidad-linkedin",
-            "nombre": "LinkedIn ghostwriter",
+            "nombre": "Ghostwriter LinkedIn",
             "carpeta": "linkedin-ghostwriter",
             "capa": "producto",
             "tema": "linkedin ghostwriter b2b content automation posts",
@@ -2735,12 +2781,13 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/linkedin.md"
+            "informe": "centro de control prime/meta/viabilidad/linkedin.md",
+            "tema_es": "Ghostwriter LinkedIn B2B y posts automatizados"
           },
           {
             "id": "marketing_audit",
             "slug": "viabilidad-marketing_audit",
-            "nombre": "Marketing Audit",
+            "nombre": "Auditoría de marketing",
             "carpeta": "marketing-audit",
             "capa": "producto",
             "tema": "local business marketing audit digital presence 2026",
@@ -2832,7 +2879,8 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/marketing_audit.md"
+            "informe": "centro de control prime/meta/viabilidad/marketing_audit.md",
+            "tema_es": "Auditoría de marketing para negocios locales"
           },
           {
             "id": "presencia",
@@ -2929,7 +2977,8 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/presencia.md"
+            "informe": "centro de control prime/meta/viabilidad/presencia.md",
+            "tema_es": "Presencia web local: Google Business + SEO"
           },
           {
             "id": "wasap",
@@ -3026,7 +3075,8 @@
                 "fuente": "web"
               }
             ],
-            "informe": "centro de control prime/meta/viabilidad/wasap.md"
+            "informe": "centro de control prime/meta/viabilidad/wasap.md",
+            "tema_es": "Bot WhatsApp para pymes en Latinoamérica"
           }
         ]
       }
@@ -3100,7 +3150,8 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/analisis.md"
+          "informe": "centro de control prime/meta/viabilidad/analisis.md",
+          "tema_es": "Investigación de mercado → producto digital (KDP, YouTube)"
         },
         {
           "id": "ideas",
@@ -3197,7 +3248,8 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/ideas.md"
+          "informe": "centro de control prime/meta/viabilidad/ideas.md",
+          "tema_es": "Evaluación de ideas SaaS y proyectos paralelos"
         },
         {
           "id": "lluvia",
@@ -3259,7 +3311,8 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/lluvia.md"
+          "informe": "centro de control prime/meta/viabilidad/lluvia.md",
+          "tema_es": "Lluvia de ideas y automatización de negocios digitales"
         },
         {
           "id": "panel",
@@ -3321,12 +3374,13 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/panel.md"
+          "informe": "centro de control prime/meta/viabilidad/panel.md",
+          "tema_es": "Panel de control y productividad de proyectos"
         },
         {
           "id": "project_lens",
           "slug": "viabilidad-project_lens",
-          "nombre": "Project Lens (profundo)",
+          "nombre": "Lente de proyecto (profundo)",
           "carpeta": "project_lens",
           "capa": "creador",
           "tema": "business viability market analysis tool entrepreneur",
@@ -3418,7 +3472,8 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/project_lens.md"
+          "informe": "centro de control prime/meta/viabilidad/project_lens.md",
+          "tema_es": "Análisis profundo de viabilidad de negocio"
         },
         {
           "id": "prompts",
@@ -3515,12 +3570,13 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/prompts.md"
+          "informe": "centro de control prime/meta/viabilidad/prompts.md",
+          "tema_es": "Plantillas de prompts y pipelines con IA"
         },
         {
           "id": "router",
           "slug": "viabilidad-router",
-          "nombre": "Router + skills",
+          "nombre": "Enrutador + habilidades",
           "carpeta": "router.py",
           "capa": "creador",
           "tema": "cursor ai agent skills automation workflow developer",
@@ -3612,12 +3668,13 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/router.md"
+          "informe": "centro de control prime/meta/viabilidad/router.md",
+          "tema_es": "Enrutador de skills y flujos de trabajo en Cursor"
         },
         {
           "id": "skills",
           "slug": "viabilidad-skills",
-          "nombre": "Creador de skills",
+          "nombre": "Creador de habilidades",
           "carpeta": "creador de skills",
           "capa": "creador",
           "tema": "cursor agent custom skills workflow automation",
@@ -3709,7 +3766,8 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/skills.md"
+          "informe": "centro de control prime/meta/viabilidad/skills.md",
+          "tema_es": "Skills personalizadas para agentes Cursor"
         }
       ]
     },
@@ -3725,7 +3783,7 @@
         {
           "id": "clientes",
           "slug": "viabilidad-clientes",
-          "nombre": "Capa clientes",
+          "nombre": "Clientes",
           "carpeta": "clientes",
           "capa": "producto",
           "tema": "digital agency client onboarding local business",
@@ -3780,7 +3838,8 @@
             }
           ],
           "web": [],
-          "informe": "centro de control prime/meta/viabilidad/clientes.md"
+          "informe": "centro de control prime/meta/viabilidad/clientes.md",
+          "tema_es": "Onboarding de clientes para agencia digital"
         },
         {
           "id": "contenido",
@@ -3877,12 +3936,13 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/contenido.md"
+          "informe": "centro de control prime/meta/viabilidad/contenido.md",
+          "tema_es": "Contenido con IA: YouTube faceless y automatización"
         },
         {
           "id": "embudo",
           "slug": "viabilidad-embudo",
-          "nombre": "Embudo comercial HTML",
+          "nombre": "Embudo comercial",
           "carpeta": "proyectos-top3",
           "capa": "producto",
           "tema": "sales funnel local business marketing audit proposal",
@@ -3944,7 +4004,8 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/embudo.md"
+          "informe": "centro de control prime/meta/viabilidad/embudo.md",
+          "tema_es": "Embudo comercial: informe → propuesta → web → WhatsApp"
         },
         {
           "id": "libros",
@@ -4041,12 +4102,13 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/libros.md"
+          "informe": "centro de control prime/meta/viabilidad/libros.md",
+          "tema_es": "Libros y resúmenes KDP + nichos YouTube"
         },
         {
           "id": "linkedin",
           "slug": "viabilidad-linkedin",
-          "nombre": "LinkedIn ghostwriter",
+          "nombre": "Ghostwriter LinkedIn",
           "carpeta": "linkedin-ghostwriter",
           "capa": "producto",
           "tema": "linkedin ghostwriter b2b content automation posts",
@@ -4138,12 +4200,13 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/linkedin.md"
+          "informe": "centro de control prime/meta/viabilidad/linkedin.md",
+          "tema_es": "Ghostwriter LinkedIn B2B y posts automatizados"
         },
         {
           "id": "marketing_audit",
           "slug": "viabilidad-marketing_audit",
-          "nombre": "Marketing Audit",
+          "nombre": "Auditoría de marketing",
           "carpeta": "marketing-audit",
           "capa": "producto",
           "tema": "local business marketing audit digital presence 2026",
@@ -4235,7 +4298,8 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/marketing_audit.md"
+          "informe": "centro de control prime/meta/viabilidad/marketing_audit.md",
+          "tema_es": "Auditoría de marketing para negocios locales"
         },
         {
           "id": "presencia",
@@ -4332,7 +4396,8 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/presencia.md"
+          "informe": "centro de control prime/meta/viabilidad/presencia.md",
+          "tema_es": "Presencia web local: Google Business + SEO"
         },
         {
           "id": "wasap",
@@ -4429,7 +4494,8 @@
               "fuente": "web"
             }
           ],
-          "informe": "centro de control prime/meta/viabilidad/wasap.md"
+          "informe": "centro de control prime/meta/viabilidad/wasap.md",
+          "tema_es": "Bot WhatsApp para pymes en Latinoamérica"
         }
       ]
     },
@@ -4494,12 +4560,13 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/analisis.md"
+        "informe": "centro de control prime/meta/viabilidad/analisis.md",
+        "tema_es": "Investigación de mercado → producto digital (KDP, YouTube)"
       },
       {
         "id": "clientes",
         "slug": "viabilidad-clientes",
-        "nombre": "Capa clientes",
+        "nombre": "Clientes",
         "carpeta": "clientes",
         "capa": "producto",
         "tema": "digital agency client onboarding local business",
@@ -4554,7 +4621,8 @@
           }
         ],
         "web": [],
-        "informe": "centro de control prime/meta/viabilidad/clientes.md"
+        "informe": "centro de control prime/meta/viabilidad/clientes.md",
+        "tema_es": "Onboarding de clientes para agencia digital"
       },
       {
         "id": "contenido",
@@ -4651,12 +4719,13 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/contenido.md"
+        "informe": "centro de control prime/meta/viabilidad/contenido.md",
+        "tema_es": "Contenido con IA: YouTube faceless y automatización"
       },
       {
         "id": "embudo",
         "slug": "viabilidad-embudo",
-        "nombre": "Embudo comercial HTML",
+        "nombre": "Embudo comercial",
         "carpeta": "proyectos-top3",
         "capa": "producto",
         "tema": "sales funnel local business marketing audit proposal",
@@ -4718,7 +4787,8 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/embudo.md"
+        "informe": "centro de control prime/meta/viabilidad/embudo.md",
+        "tema_es": "Embudo comercial: informe → propuesta → web → WhatsApp"
       },
       {
         "id": "ideas",
@@ -4815,7 +4885,8 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/ideas.md"
+        "informe": "centro de control prime/meta/viabilidad/ideas.md",
+        "tema_es": "Evaluación de ideas SaaS y proyectos paralelos"
       },
       {
         "id": "libros",
@@ -4912,12 +4983,13 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/libros.md"
+        "informe": "centro de control prime/meta/viabilidad/libros.md",
+        "tema_es": "Libros y resúmenes KDP + nichos YouTube"
       },
       {
         "id": "linkedin",
         "slug": "viabilidad-linkedin",
-        "nombre": "LinkedIn ghostwriter",
+        "nombre": "Ghostwriter LinkedIn",
         "carpeta": "linkedin-ghostwriter",
         "capa": "producto",
         "tema": "linkedin ghostwriter b2b content automation posts",
@@ -5009,7 +5081,8 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/linkedin.md"
+        "informe": "centro de control prime/meta/viabilidad/linkedin.md",
+        "tema_es": "Ghostwriter LinkedIn B2B y posts automatizados"
       },
       {
         "id": "lluvia",
@@ -5071,12 +5144,13 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/lluvia.md"
+        "informe": "centro de control prime/meta/viabilidad/lluvia.md",
+        "tema_es": "Lluvia de ideas y automatización de negocios digitales"
       },
       {
         "id": "marketing_audit",
         "slug": "viabilidad-marketing_audit",
-        "nombre": "Marketing Audit",
+        "nombre": "Auditoría de marketing",
         "carpeta": "marketing-audit",
         "capa": "producto",
         "tema": "local business marketing audit digital presence 2026",
@@ -5168,7 +5242,8 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/marketing_audit.md"
+        "informe": "centro de control prime/meta/viabilidad/marketing_audit.md",
+        "tema_es": "Auditoría de marketing para negocios locales"
       },
       {
         "id": "panel",
@@ -5230,7 +5305,8 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/panel.md"
+        "informe": "centro de control prime/meta/viabilidad/panel.md",
+        "tema_es": "Panel de control y productividad de proyectos"
       },
       {
         "id": "presencia",
@@ -5327,12 +5403,13 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/presencia.md"
+        "informe": "centro de control prime/meta/viabilidad/presencia.md",
+        "tema_es": "Presencia web local: Google Business + SEO"
       },
       {
         "id": "project_lens",
         "slug": "viabilidad-project_lens",
-        "nombre": "Project Lens (profundo)",
+        "nombre": "Lente de proyecto (profundo)",
         "carpeta": "project_lens",
         "capa": "creador",
         "tema": "business viability market analysis tool entrepreneur",
@@ -5424,7 +5501,8 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/project_lens.md"
+        "informe": "centro de control prime/meta/viabilidad/project_lens.md",
+        "tema_es": "Análisis profundo de viabilidad de negocio"
       },
       {
         "id": "prompts",
@@ -5521,12 +5599,13 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/prompts.md"
+        "informe": "centro de control prime/meta/viabilidad/prompts.md",
+        "tema_es": "Plantillas de prompts y pipelines con IA"
       },
       {
         "id": "router",
         "slug": "viabilidad-router",
-        "nombre": "Router + skills",
+        "nombre": "Enrutador + habilidades",
         "carpeta": "router.py",
         "capa": "creador",
         "tema": "cursor ai agent skills automation workflow developer",
@@ -5618,12 +5697,13 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/router.md"
+        "informe": "centro de control prime/meta/viabilidad/router.md",
+        "tema_es": "Enrutador de skills y flujos de trabajo en Cursor"
       },
       {
         "id": "skills",
         "slug": "viabilidad-skills",
-        "nombre": "Creador de skills",
+        "nombre": "Creador de habilidades",
         "carpeta": "creador de skills",
         "capa": "creador",
         "tema": "cursor agent custom skills workflow automation",
@@ -5715,7 +5795,8 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/skills.md"
+        "informe": "centro de control prime/meta/viabilidad/skills.md",
+        "tema_es": "Skills personalizadas para agentes Cursor"
       },
       {
         "id": "wasap",
@@ -5812,7 +5893,8 @@
             "fuente": "web"
           }
         ],
-        "informe": "centro de control prime/meta/viabilidad/wasap.md"
+        "informe": "centro de control prime/meta/viabilidad/wasap.md",
+        "tema_es": "Bot WhatsApp para pymes en Latinoamérica"
       }
     ]
   },
@@ -5851,7 +5933,7 @@
       "paso": 4,
       "slug": "paso-4-whatsapp",
       "nombre": "Bot WhatsApp",
-      "desc": "Simulación agendar hora · demo sin API",
+      "desc": "Simulación agendar hora · demostración sin API",
       "path": "clientes/clinica-sol/proyectos/audit-inicial/entregables/paso-4-whatsapp/index.html",
       "estado": "demo",
       "listo": true,
@@ -5995,12 +6077,12 @@
           "Vercel/Netlify",
           "Google Business Profile"
         ],
-        "flujo": "Propuesta OK → landing paso-3 → deploy → enlace en Maps",
+        "flujo": "Propuesta OK → landing paso-3 → publicación → enlace en Mapas",
         "plan_b": "Primero subdominio tuyo (cliente.presencialocal.cl); dominio del cliente después.",
         "tareas": [
           {
             "id": "p3-sub",
-            "texto": "Plan B: subdominio temporal live en 24h"
+            "texto": "Plan B: subdominio temporal en línea en 24 h"
           },
           {
             "id": "p3-landing",
@@ -6008,7 +6090,7 @@
           },
           {
             "id": "p3-deploy",
-            "texto": "Deploy en Vercel/Netlify (SSL activo)"
+            "texto": "Publicar en Vercel/Netlify (SSL activo)"
           },
           {
             "id": "p3-dominio",
@@ -6020,7 +6102,7 @@
           },
           {
             "id": "p3-gbp",
-            "texto": "Google Business Profile con URL de la web"
+            "texto": "Perfil de Google Business con URL del sitio web"
           },
           {
             "id": "p3-test",
@@ -6036,7 +6118,7 @@
           "Meta API (A)",
           "Evolution API (B)"
         ],
-        "flujo": "Web live → elegir ruta A u B → bot agenda / responde",
+        "flujo": "Sitio web en línea → elegir ruta A o B → bot agenda / responde",
         "plan_b": "Ruta B (Evolution): sin verificación Meta; ideal negocio informal.",
         "tareas": [
           {
@@ -6053,7 +6135,7 @@
           },
           {
             "id": "p4-webhook",
-            "texto": "Webhook / servidor con URL pública"
+            "texto": "Webhook / servidor con URL pública (conexión en vivo)"
           },
           {
             "id": "p4-flujos",
@@ -6459,6 +6541,15 @@
       "proyectos": [
         {
           "slug": "web-inicial",
+          "embudo": false
+        }
+      ]
+    },
+    {
+      "slug": "vertice-pro",
+      "proyectos": [
+        {
+          "slug": "shopify",
           "embudo": false
         }
       ]

@@ -31,6 +31,26 @@ TEMAS: dict[str, str] = {
     "linkedin": "linkedin ghostwriter b2b content automation posts",
 }
 
+# Etiquetas en español para el panel (las búsquedas TEMAS quedan en inglés para YouTube/web)
+TEMAS_ES: dict[str, str] = {
+    "router": "Enrutador de skills y flujos de trabajo en Cursor",
+    "analisis": "Investigación de mercado → producto digital (KDP, YouTube)",
+    "lluvia": "Lluvia de ideas y automatización de negocios digitales",
+    "ideas": "Evaluación de ideas SaaS y proyectos paralelos",
+    "project_lens": "Análisis profundo de viabilidad de negocio",
+    "prompts": "Plantillas de prompts y pipelines con IA",
+    "skills": "Skills personalizadas para agentes Cursor",
+    "panel": "Panel de control y productividad de proyectos",
+    "marketing_audit": "Auditoría de marketing para negocios locales",
+    "clientes": "Onboarding de clientes para agencia digital",
+    "embudo": "Embudo comercial: informe → propuesta → web → WhatsApp",
+    "wasap": "Bot WhatsApp para pymes en Latinoamérica",
+    "presencia": "Presencia web local: Google Business + SEO",
+    "contenido": "Contenido con IA: YouTube faceless y automatización",
+    "libros": "Libros y resúmenes KDP + nichos YouTube",
+    "linkedin": "Ghostwriter LinkedIn B2B y posts automatizados",
+}
+
 
 def _fetch_live(queries: list[str]) -> tuple[list[dict], list[dict], list[str]]:
     import json
@@ -157,6 +177,7 @@ def investigar_proyecto(mod: dict, *, live: bool = True) -> dict:
         "carpeta": mod.get("carpeta"),
         "capa": mod.get("capa"),
         "tema": tema,
+        "tema_es": TEMAS_ES.get(pid, mod.get("nombre", tema)),
         "fetch": mode,
         "fuentes": len(youtube) + len(web),
         "youtube_n": len(youtube),
@@ -212,8 +233,18 @@ def investigar_todos(
     return out
 
 
+def _enrich_viabilidad_item(d: dict, nombres: dict[str, str]) -> dict:
+    pid = d.get("id", "")
+    out = dict(d)
+    if pid in nombres:
+        out["nombre"] = nombres[pid]
+    out["tema_es"] = TEMAS_ES.get(pid, out.get("tema", ""))
+    return out
+
+
 def load_viabilidad_cache() -> list[dict]:
     items: list[dict] = []
+    nombres = {m["id"]: m["nombre"] for m in modulos_estado()}
     if not VIAB_DIR.exists():
         return items
     for p in sorted(VIAB_DIR.glob("*.json")):
@@ -221,7 +252,7 @@ def load_viabilidad_cache() -> list[dict]:
             continue
         d = load_json(p, {}) or {}
         if d.get("id"):
-            items.append(d)
+            items.append(_enrich_viabilidad_item(d, nombres))
     return items
 
 
