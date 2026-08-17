@@ -1,6 +1,6 @@
 # Sistemas n8n — solo proyectos creados
 
-**Matriz Mental (vista):** [matriz-mental/index.html](./matriz-mental/index.html) — mapa producto × etapa de todos los workflows.
+**Matriz Mental (celular):** [matriz-mental/index.html](./matriz-mental/index.html)
 
 En n8n viven **únicamente** los workflows de la capa **Proyectos creados** del centro de control.
 Lo demás queda en `cola/` (ideas en cola — **no se importan ni se crean** en n8n).
