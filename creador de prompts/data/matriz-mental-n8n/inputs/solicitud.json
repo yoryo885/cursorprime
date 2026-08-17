@@ -1,0 +1,26 @@
+{
+  "titulo": "Mostrar Matriz Mental de sistemas n8n",
+  "tipo": "cursor",
+  "proyecto_destino": "n8n",
+  "temas": [
+    "matriz mental",
+    "catálogo n8n",
+    "sistemas cursorprime",
+    "lienzo de workflows"
+  ],
+  "contexto": {
+    "audiencia": "Yoryo, dueño de cursorprime",
+    "tono": "claro y directo",
+    "estilo": "mapa visual, no tutorial genérico",
+    "idioma": "español",
+    "objetivo": "Mostrar el sistema n8n llamado Matriz Mental: el mapa producto × etapa de todos los workflows (activos + cola), con lienzo de nodos para cada flujo, sin exigir login de n8n"
+  },
+  "notas": "En git no existe un workflow con el nombre literal «Matriz Mental». La carpeta n8n/ estaba en otra rama; se restauró y se construyó n8n/matriz-mental/ como vista. Sistemas: Audit, Presencia, Wasap, Embudo, KDP, LinkedIn, Contenido, TikTok, Ops.",
+  "mejoras": [
+    {
+      "fecha": "2026-08-17",
+      "texto": "Pedido: En n8n hay un sistema que se llama matriz mental. Me lo puedes mostrar?"
+    }
+  ],
+  "variantes": 1
+}

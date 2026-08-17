@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <title>Matriz Mental · n8n cursorprime</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Fraunces:opsz,wght@9..144,600;700&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0c1016;
+      --panel: #151c26;
+      --ink: #e8eef4;
+      --muted: #8b9aab;
+      --line: #2a3542;
+      --accent: #3d9cf0;
+      --ok: #5ecf9a;
+      --warn: #e8b84a;
+      --off: #5a6570;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      background:
+        radial-gradient(900px 420px at 8% -8%, #1a3a55 0%, transparent 55%),
+        radial-gradient(700px 380px at 100% 0%, #1c2830 0%, transparent 48%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+    }
+    header {
+      padding: 28px 22px 8px;
+      max-width: 1240px;
+      margin: 0 auto;
+    }
+    .eyebrow {
+      font-size: .72rem; letter-spacing: .16em; text-transform: uppercase;
+      color: var(--accent); margin-bottom: 10px; font-weight: 700;
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: clamp(1.9rem, 4vw, 2.7rem);
+      line-height: 1.12; margin-bottom: 10px;
+    }
+    .sub { color: var(--muted); max-width: 62ch; line-height: 1.55; }
+    .note {
+      margin-top: 14px; padding: 10px 12px; border: 1px solid var(--line);
+      border-radius: 10px; background: #121820; color: var(--muted);
+      font-size: .86rem; max-width: 72ch; line-height: 1.45;
+    }
+    .stats {
+      display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px;
+    }
+    .chip {
+      font-size: .75rem; padding: 5px 10px; border-radius: 999px;
+      border: 1px solid var(--line); background: var(--panel); color: var(--muted);
+    }
+    .chip.ok { color: var(--ok); border-color: #2a4a3a; }
+    main { max-width: 1240px; margin: 0 auto; padding: 18px 22px 80px; }
+    h2 {
+      font-family: Fraunces, Georgia, serif; font-size: 1.25rem;
+      margin: 28px 0 12px;
+    }
+    .scroll { overflow-x: auto; border: 1px solid var(--line); border-radius: 14px; background: var(--panel); }
+    table.matrix { border-collapse: collapse; min-width: 920px; width: 100%; }
+    th, td { border-bottom: 1px solid var(--line); padding: 10px 12px; vertical-align: top; }
+    th {
+      font-size: .7rem; letter-spacing: .1em; text-transform: uppercase;
+      color: var(--muted); font-weight: 600; text-align: left;
+    }
+    td.sys {
+      min-width: 210px; font-weight: 600;
+    }
+    td.sys small { display: block; color: var(--muted); font-weight: 400; font-size: .78rem; margin-top: 3px; }
+    .dot { width: 9px; height: 9px; border-radius: 50%; display: inline-block; margin-right: 8px; }
+    .cell { display: flex; flex-direction: column; gap: 6px; min-height: 42px; }
+    button.wf {
+      all: unset; cursor: pointer; padding: 7px 9px; border-radius: 8px;
+      background: #121820; border: 1px solid var(--line); font-size: .78rem;
+      line-height: 1.3; color: var(--ink);
+    }
+    button.wf:hover { border-color: var(--accent); color: #fff; }
+    button.wf.active { border-color: var(--accent); background: #1a2c40; }
+    .empty { color: #4d5a66; font-size: .78rem; }
+    .layout { display: grid; grid-template-columns: 1fr; gap: 16px; }
+    @media (min-width: 980px) {
+      .layout { grid-template-columns: 1.1fr .9fr; align-items: start; }
+    }
+    .canvas-wrap {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 14px;
+      min-height: 420px; overflow: hidden;
+    }
+    .canvas-head {
+      padding: 14px 16px; border-bottom: 1px solid var(--line);
+    }
+    .canvas-head h3 { font-size: 1.02rem; margin-bottom: 4px; }
+    .canvas-head p { color: var(--muted); font-size: .82rem; }
+    .canvas {
+      position: relative; height: 460px; overflow: auto;
+      background-image:
+        radial-gradient(circle, #243040 1px, transparent 1.5px);
+      background-size: 22px 22px;
+    }
+    .node {
+      position: absolute; min-width: 148px; max-width: 190px;
+      padding: 9px 10px; border-radius: 10px; border: 1px solid #3a4a5a;
+      background: #1b2430; font-size: .75rem; line-height: 1.3;
+      box-shadow: 0 8px 20px rgba(0,0,0,.25);
+    }
+    .node.off { opacity: .45; border-style: dashed; }
+    .node .kind {
+      font-size: .62rem; letter-spacing: .08em; text-transform: uppercase;
+      color: var(--muted); margin-bottom: 3px;
+    }
+    .node.webhook { border-color: #ff6d5a; }
+    .node.code { border-color: var(--warn); }
+    .node.httpRequest { border-color: var(--accent); }
+    .node.respondToWebhook { border-color: var(--ok); }
+    svg.wires { position: absolute; inset: 0; width: 1600px; height: 800px; pointer-events: none; }
+    .list { display: grid; gap: 8px; }
+    article.item {
+      background: var(--panel); border: 1px solid var(--line); border-radius: 12px;
+      padding: 12px 14px;
+    }
+    article.item h4 { font-size: .95rem; margin-bottom: 4px; }
+    article.item p { color: var(--muted); font-size: .82rem; }
+    .cola { color: var(--warn); }
+    code { color: #c5d8ea; font-size: .85em; }
+  </style>
+</head>
+<body>
+  <header>
+    <p class="eyebrow">n8n · cursorprime</p>
+    <h1>Matriz Mental</h1>
+    <p class="sub">Mapa de los sistemas n8n: cada fila es un producto, cada columna una etapa del flujo. Tocá un workflow para ver sus nodos como en el lienzo de n8n.</p>
+    <p class="note" id="nota">Cargando sistemas…</p>
+    <div class="stats" id="stats"></div>
+  </header>
+  <main>
+    <h2>Sistemas activos × etapa</h2>
+    <div class="scroll">
+      <table class="matrix" id="matrix"></table>
+    </div>
+    <div class="layout" style="margin-top:22px">
+      <section class="canvas-wrap">
+        <div class="canvas-head">
+          <h3 id="wfTitle">Elegí un workflow</h3>
+          <p id="wfMeta">La matriz de la izquierda abre el lienzo acá.</p>
+        </div>
+        <div class="canvas" id="canvas"></div>
+      </section>
+      <section>
+        <h2 style="margin-top:0">Cola (no importar)</h2>
+        <div class="list" id="cola"></div>
+      </section>
+    </div>
+  </main>
+  <script>
+    const ETAPAS = ["Entrada", "Procesar", "Entregar", "Avisar", "Operar"];
+    const kindClass = (t) => {
+      if (t.includes("webhook") && !t.includes("respond")) return "webhook";
+      if (t.includes("code")) return "code";
+      if (t.includes("http")) return "httpRequest";
+      if (t.includes("respond")) return "respondToWebhook";
+      return "";
+    };
+
+    function renderMatrix(data) {
+      const thead = `<tr><th>Sistema</th>${ETAPAS.map(e => `<th>${e}</th>`).join("")}</tr>`;
+      const rows = data.sistemas.map(s => {
+        const cells = ETAPAS.map(e => {
+          const wfs = s.workflows.filter(w => w.etapa === e);
+          if (!wfs.length) return `<td><span class="empty">—</span></td>`;
+          return `<td><div class="cell">${wfs.map(w =>
+            `<button class="wf" data-file="${w.file}">${w.name.replace(/^[^·]+·\s*/, "")}</button>`
+          ).join("")}</div></td>`;
+        }).join("");
+        return `<tr>
+          <td class="sys"><span class="dot" style="background:${s.color}"></span>${s.title}
+            <small>${s.eje} · ${s.id} · ${s.count} workflows</small></td>
+          ${cells}
+        </tr>`;
+      }).join("");
+      document.getElementById("matrix").innerHTML = thead + rows;
+    }
+
+    function renderCanvas(wf) {
+      document.getElementById("wfTitle").textContent = wf.name;
+      document.getElementById("wfMeta").textContent = `${wf.file} · ${wf.nodes.length} nodos · etapa ${wf.etapa}`;
+      const canvas = document.getElementById("canvas");
+      const minX = Math.min(...wf.nodes.map(n => n.x), 0);
+      const minY = Math.min(...wf.nodes.map(n => n.y), 0);
+      const nodesHtml = wf.nodes.map(n => {
+        const x = n.x - minX + 24;
+        const y = n.y - minY + 28;
+        return `<div class="node ${kindClass(n.type)} ${n.disabled ? "off" : ""}" style="left:${x}px;top:${y}px" data-name="${n.name}">
+          <div class="kind">${n.disabled ? "TODO / sin API" : n.type}</div>
+          <div>${n.name}</div>
+        </div>`;
+      }).join("");
+      canvas.innerHTML = `<svg class="wires"></svg>${nodesHtml}`;
+      requestAnimationFrame(() => {
+        const svg = canvas.querySelector("svg.wires");
+        const byName = {};
+        canvas.querySelectorAll(".node").forEach(el => { byName[el.dataset.name] = el; });
+        let paths = "";
+        for (const c of wf.connections || []) {
+          const a = byName[c.from], b = byName[c.to];
+          if (!a || !b) continue;
+          const x1 = a.offsetLeft + a.offsetWidth;
+          const y1 = a.offsetTop + a.offsetHeight / 2;
+          const x2 = b.offsetLeft;
+          const y2 = b.offsetTop + b.offsetHeight / 2;
+          const m = (x1 + x2) / 2;
+          paths += `<path d="M ${x1} ${y1} C ${m} ${y1}, ${m} ${y2}, ${x2} ${y2}" fill="none" stroke="#4a5d70" stroke-width="2"/>`;
+        }
+        svg.innerHTML = paths;
+      });
+    }
+
+    function findWf(data, file) {
+      for (const s of data.sistemas) {
+        const w = s.workflows.find(x => x.file === file);
+        if (w) return w;
+      }
+      return null;
+    }
+
+    fetch("sistemas.json")
+      .then(r => r.json())
+      .then(data => {
+        document.getElementById("nota").textContent = data.nota;
+        const nWf = data.sistemas.reduce((a, s) => a + s.count, 0);
+        document.getElementById("stats").innerHTML = `
+          <span class="chip ok">${data.sistemas.length} sistemas activos</span>
+          <span class="chip">${nWf} workflows</span>
+          <span class="chip cola">${data.cola.length} en cola</span>
+          <span class="chip">sin login n8n — JSON en git</span>
+        `;
+        renderMatrix(data);
+        document.getElementById("cola").innerHTML = data.cola.map(c =>
+          `<article class="item"><h4>${c.name}</h4><p><code>${c.file}</code> · ${c.nodes} nodos</p></article>`
+        ).join("");
+        document.getElementById("matrix").addEventListener("click", (ev) => {
+          const btn = ev.target.closest("button.wf");
+          if (!btn) return;
+          document.querySelectorAll("button.wf").forEach(b => b.classList.remove("active"));
+          btn.classList.add("active");
+          const wf = findWf(data, btn.dataset.file);
+          if (wf) renderCanvas(wf);
+        });
+        const first = data.sistemas[0]?.workflows[0];
+        if (first) {
+          const btn = document.querySelector(`button.wf[data-file="${first.file}"]`);
+          if (btn) btn.classList.add("active");
+          renderCanvas(first);
+        }
+      })
+      .catch(() => {
+        document.getElementById("nota").textContent =
+          "No pude leer sistemas.json. Abrí esta carpeta con un servidor local (python3 -m http.server).";
+      });
+  </script>
+</body>
+</html>

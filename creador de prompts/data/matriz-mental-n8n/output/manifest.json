@@ -1,0 +1,11 @@
+{
+  "slug": "matriz-mental-n8n",
+  "tipo": "cursor",
+  "proyecto_destino": "n8n",
+  "count": 4,
+  "qc_ok": true,
+  "archivos": [
+    "prompts.json",
+    "prompts.md"
+  ]
+}
