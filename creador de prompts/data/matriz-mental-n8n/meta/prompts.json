@@ -1,0 +1,50 @@
+{
+  "prompts": [
+    {
+      "id": 1,
+      "tema": "matriz mental",
+      "variante": 1,
+      "tipo": "cursor",
+      "proyecto_destino": "n8n",
+      "prompt": "Actúa como agente especializado en 'matriz mental' para el proyecto General. Audiencia: Yoryo, dueño de cursorprime. Tono: claro y directo. Objetivo: Mostrar el sistema n8n llamado Matriz Mental: el mapa producto × etapa de todos los workflows (activos + cola), con lienzo de nodos para cada flujo, sin exigir login de n8n. Entrega pasos concretos, archivos a tocar y criterios de éxito. Idioma: español.",
+      "negative": "",
+      "archivo_sugerido": "01-matriz_mental.md",
+      "generado_at": "2026-08-17T20:45:20.203800+00:00"
+    },
+    {
+      "id": 2,
+      "tema": "catálogo n8n",
+      "variante": 1,
+      "tipo": "cursor",
+      "proyecto_destino": "n8n",
+      "prompt": "Actúa como agente especializado en 'catálogo n8n' para el proyecto General. Audiencia: Yoryo, dueño de cursorprime. Tono: claro y directo. Objetivo: Mostrar el sistema n8n llamado Matriz Mental: el mapa producto × etapa de todos los workflows (activos + cola), con lienzo de nodos para cada flujo, sin exigir login de n8n. Entrega pasos concretos, archivos a tocar y criterios de éxito. Idioma: español.",
+      "negative": "",
+      "archivo_sugerido": "02-catlogo_n8n.md",
+      "generado_at": "2026-08-17T20:45:20.203817+00:00"
+    },
+    {
+      "id": 3,
+      "tema": "sistemas cursorprime",
+      "variante": 1,
+      "tipo": "cursor",
+      "proyecto_destino": "n8n",
+      "prompt": "Actúa como agente especializado en 'sistemas cursorprime' para el proyecto General. Audiencia: Yoryo, dueño de cursorprime. Tono: claro y directo. Objetivo: Mostrar el sistema n8n llamado Matriz Mental: el mapa producto × etapa de todos los workflows (activos + cola), con lienzo de nodos para cada flujo, sin exigir login de n8n. Entrega pasos concretos, archivos a tocar y criterios de éxito. Idioma: español.",
+      "negative": "",
+      "archivo_sugerido": "03-sistemas_cursorprime.md",
+      "generado_at": "2026-08-17T20:45:20.203833+00:00"
+    },
+    {
+      "id": 4,
+      "tema": "lienzo de workflows",
+      "variante": 1,
+      "tipo": "cursor",
+      "proyecto_destino": "n8n",
+      "prompt": "Actúa como agente especializado en 'lienzo de workflows' para el proyecto General. Audiencia: Yoryo, dueño de cursorprime. Tono: claro y directo. Objetivo: Mostrar el sistema n8n llamado Matriz Mental: el mapa producto × etapa de todos los workflows (activos + cola), con lienzo de nodos para cada flujo, sin exigir login de n8n. Entrega pasos concretos, archivos a tocar y criterios de éxito. Idioma: español.",
+      "negative": "",
+      "archivo_sugerido": "04-lienzo_de_workflows.md",
+      "generado_at": "2026-08-17T20:45:20.203840+00:00"
+    }
+  ],
+  "count": 4,
+  "plantilla": "cursor"
+}

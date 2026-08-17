@@ -1,0 +1,2979 @@
+{
+  "titulo": "Matriz Mental",
+  "subtitulo": "Mapa de sistemas n8n en cursorprime",
+  "nota": "Ningún workflow se llama literalmente «Matriz Mental». Esta vista es el mapa mental de todos los sistemas n8n (activos + cola).",
+  "sistemas": [
+    {
+      "id": "02-lead-landing",
+      "title": "Embudo comercial HTML",
+      "eje": "Captar",
+      "color": "#3d9cf0",
+      "workflows": [
+        {
+          "file": "sistemas/02-lead-landing/workflow.json",
+          "name": "Embudo · formulario landing",
+          "etapa": "Entrada",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-02-lead",
+              "name": "Webhook Lead",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-02-norm",
+              "name": "Normalizar lead",
+              "type": "code",
+              "x": 260,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "http-02-runner",
+              "name": "Runner · guardar lead",
+              "type": "httpRequest",
+              "x": 520,
+              "y": 0,
+              "disabled": false,
+              "notes": "Guarda el lead en runner/data/leads.jsonl y crea job de seguimiento."
+            },
+            {
+              "id": "code-02-out",
+              "name": "Armar respuesta",
+              "type": "code",
+              "x": 780,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-02-lead",
+              "name": "Respond OK",
+              "type": "respondToWebhook",
+              "x": 1040,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Lead",
+              "to": "Normalizar lead",
+              "index": 0
+            },
+            {
+              "from": "Normalizar lead",
+              "to": "Runner · guardar lead",
+              "index": 0
+            },
+            {
+              "from": "Runner · guardar lead",
+              "to": "Armar respuesta",
+              "index": 0
+            },
+            {
+              "from": "Armar respuesta",
+              "to": "Respond OK",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "count": 1
+    },
+    {
+      "id": "06-auditorias-locales",
+      "title": "Marketing Audit",
+      "eje": "Diagnosticar",
+      "color": "#5ecf9a",
+      "workflows": [
+        {
+          "file": "sistemas/06-auditorias-locales/workflows/01-disparar-audit.json",
+          "name": "Auditoría · disparar informe",
+          "etapa": "Entrada",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-06a",
+              "name": "Webhook Disparar Audit",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-06a",
+              "name": "Armar job audit",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-06a",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-01-disparar-audit-0",
+              "name": "Google Maps / Places",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Buscar locales y su web/ficha para auditar."
+            },
+            {
+              "id": "viz-app-01-disparar-audit-1",
+              "name": "Cursor · marketing-audit",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Genera el informe con score y quick wins."
+            },
+            {
+              "id": "viz-app-01-disparar-audit-2",
+              "name": "Google Sheet / Notion",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Guarda el job del audit (estado, cliente, URL)."
+            },
+            {
+              "id": "viz-app-01-disparar-audit-3",
+              "name": "WhatsApp",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Manda el informe o el seguimiento al dueño del local."
+            },
+            {
+              "id": "viz-app-01-disparar-audit-4",
+              "name": "Carpeta clientes/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 600,
+              "disabled": true,
+              "notes": "Qué hace: Archiva brief + entregables del cliente en el repo."
+            },
+            {
+              "id": "http-06a-runner",
+              "name": "Runner · audit brief",
+              "type": "httpRequest",
+              "x": 520,
+              "y": 0,
+              "disabled": false,
+              "notes": "Crea brief + job audit en cola (borrador)."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Disparar Audit",
+              "to": "Armar job audit",
+              "index": 0
+            },
+            {
+              "from": "Armar job audit",
+              "to": "Runner · audit brief",
+              "index": 0
+            },
+            {
+              "from": "Armar job audit",
+              "to": "Google Maps / Places",
+              "index": 0
+            },
+            {
+              "from": "Google Maps / Places",
+              "to": "Cursor · marketing-audit",
+              "index": 0
+            },
+            {
+              "from": "Cursor · marketing-audit",
+              "to": "Google Sheet / Notion",
+              "index": 0
+            },
+            {
+              "from": "Google Sheet / Notion",
+              "to": "WhatsApp",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp",
+              "to": "Carpeta clientes/",
+              "index": 0
+            },
+            {
+              "from": "Runner · audit brief",
+              "to": "Respond",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/06-auditorias-locales/workflows/02-lead-interes-plan.json",
+          "name": "Auditoría · interés en un plan",
+          "etapa": "Procesar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-06b",
+              "name": "Webhook Interés Plan",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-06b",
+              "name": "Validar plan",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-06b",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-02-lead-interes-plan-0",
+              "name": "Google Maps / Places",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Buscar locales y su web/ficha para auditar."
+            },
+            {
+              "id": "viz-app-02-lead-interes-plan-1",
+              "name": "Cursor · marketing-audit",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Genera el informe con score y quick wins."
+            },
+            {
+              "id": "viz-app-02-lead-interes-plan-2",
+              "name": "Google Sheet / Notion",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Guarda el job del audit (estado, cliente, URL)."
+            },
+            {
+              "id": "viz-app-02-lead-interes-plan-3",
+              "name": "WhatsApp",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Manda el informe o el seguimiento al dueño del local."
+            },
+            {
+              "id": "viz-app-02-lead-interes-plan-4",
+              "name": "Carpeta clientes/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 600,
+              "disabled": true,
+              "notes": "Qué hace: Archiva brief + entregables del cliente en el repo."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Interés Plan",
+              "to": "Validar plan",
+              "index": 0
+            },
+            {
+              "from": "Validar plan",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Validar plan",
+              "to": "Google Maps / Places",
+              "index": 0
+            },
+            {
+              "from": "Google Maps / Places",
+              "to": "Cursor · marketing-audit",
+              "index": 0
+            },
+            {
+              "from": "Cursor · marketing-audit",
+              "to": "Google Sheet / Notion",
+              "index": 0
+            },
+            {
+              "from": "Google Sheet / Notion",
+              "to": "WhatsApp",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp",
+              "to": "Carpeta clientes/",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/06-auditorias-locales/workflows/03-seguimiento-wasap.json",
+          "name": "Auditoría · seguimiento WhatsApp",
+          "etapa": "Avisar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-06c",
+              "name": "Webhook Seguimiento",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-06c",
+              "name": "Armar mensaje",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-06c",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-03-seguimiento-wasap-0",
+              "name": "Google Maps / Places",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Buscar locales y su web/ficha para auditar."
+            },
+            {
+              "id": "viz-app-03-seguimiento-wasap-1",
+              "name": "Cursor · marketing-audit",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Genera el informe con score y quick wins."
+            },
+            {
+              "id": "viz-app-03-seguimiento-wasap-2",
+              "name": "Google Sheet / Notion",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Guarda el job del audit (estado, cliente, URL)."
+            },
+            {
+              "id": "viz-app-03-seguimiento-wasap-3",
+              "name": "WhatsApp",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Manda el informe o el seguimiento al dueño del local."
+            },
+            {
+              "id": "viz-app-03-seguimiento-wasap-4",
+              "name": "Carpeta clientes/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 600,
+              "disabled": true,
+              "notes": "Qué hace: Archiva brief + entregables del cliente en el repo."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Seguimiento",
+              "to": "Armar mensaje",
+              "index": 0
+            },
+            {
+              "from": "Armar mensaje",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Armar mensaje",
+              "to": "Google Maps / Places",
+              "index": 0
+            },
+            {
+              "from": "Google Maps / Places",
+              "to": "Cursor · marketing-audit",
+              "index": 0
+            },
+            {
+              "from": "Cursor · marketing-audit",
+              "to": "Google Sheet / Notion",
+              "index": 0
+            },
+            {
+              "from": "Google Sheet / Notion",
+              "to": "WhatsApp",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp",
+              "to": "Carpeta clientes/",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "count": 3
+    },
+    {
+      "id": "07-presencia-digital",
+      "title": "Presencia web locales",
+      "eje": "Publicar",
+      "color": "#7c6cff",
+      "workflows": [
+        {
+          "file": "sistemas/07-presencia-digital/workflows/01-alta-proyecto.json",
+          "name": "Presencia · alta del proyecto",
+          "etapa": "Entrada",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-07a",
+              "name": "Webhook Alta",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-07a",
+              "name": "Armar job presencia",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-07a",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-01-alta-proyecto-0",
+              "name": "Cursor · creador-de-landings",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Crea la landing/HTML del negocio."
+            },
+            {
+              "id": "viz-app-01-alta-proyecto-1",
+              "name": "Vercel / Netlify",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Publica la web con URL viva."
+            },
+            {
+              "id": "viz-app-01-alta-proyecto-2",
+              "name": "Google Business Profile",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Ordena ficha Google (horarios, fotos, link)."
+            },
+            {
+              "id": "viz-app-01-alta-proyecto-3",
+              "name": "WhatsApp",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Avisa al cliente que la presencia quedó lista."
+            },
+            {
+              "id": "viz-app-01-alta-proyecto-4",
+              "name": "Carpeta clientes/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 600,
+              "disabled": true,
+              "notes": "Qué hace: Guarda URL, checklist GBP y entregables."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Alta",
+              "to": "Armar job presencia",
+              "index": 0
+            },
+            {
+              "from": "Armar job presencia",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Armar job presencia",
+              "to": "Cursor · creador-de-landings",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador-de-landings",
+              "to": "Vercel / Netlify",
+              "index": 0
+            },
+            {
+              "from": "Vercel / Netlify",
+              "to": "Google Business Profile",
+              "index": 0
+            },
+            {
+              "from": "Google Business Profile",
+              "to": "WhatsApp",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp",
+              "to": "Carpeta clientes/",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/07-presencia-digital/workflows/02-deploy-listo.json",
+          "name": "Presencia · web publicada",
+          "etapa": "Entregar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-07b",
+              "name": "Webhook Deploy",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-07b",
+              "name": "Registrar deploy",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-07b",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-02-deploy-listo-0",
+              "name": "Cursor · creador-de-landings",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Crea la landing/HTML del negocio."
+            },
+            {
+              "id": "viz-app-02-deploy-listo-1",
+              "name": "Vercel / Netlify",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Publica la web con URL viva."
+            },
+            {
+              "id": "viz-app-02-deploy-listo-2",
+              "name": "Google Business Profile",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Ordena ficha Google (horarios, fotos, link)."
+            },
+            {
+              "id": "viz-app-02-deploy-listo-3",
+              "name": "WhatsApp",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Avisa al cliente que la presencia quedó lista."
+            },
+            {
+              "id": "viz-app-02-deploy-listo-4",
+              "name": "Carpeta clientes/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 600,
+              "disabled": true,
+              "notes": "Qué hace: Guarda URL, checklist GBP y entregables."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Deploy",
+              "to": "Registrar deploy",
+              "index": 0
+            },
+            {
+              "from": "Registrar deploy",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Registrar deploy",
+              "to": "Cursor · creador-de-landings",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador-de-landings",
+              "to": "Vercel / Netlify",
+              "index": 0
+            },
+            {
+              "from": "Vercel / Netlify",
+              "to": "Google Business Profile",
+              "index": 0
+            },
+            {
+              "from": "Google Business Profile",
+              "to": "WhatsApp",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp",
+              "to": "Carpeta clientes/",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/07-presencia-digital/workflows/03-gbp-checklist.json",
+          "name": "Presencia · checklist Google",
+          "etapa": "Entregar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-07c",
+              "name": "Webhook GBP",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-07c",
+              "name": "Checklist GBP",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-07c",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-03-gbp-checklist-0",
+              "name": "Cursor · creador-de-landings",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Crea la landing/HTML del negocio."
+            },
+            {
+              "id": "viz-app-03-gbp-checklist-1",
+              "name": "Vercel / Netlify",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Publica la web con URL viva."
+            },
+            {
+              "id": "viz-app-03-gbp-checklist-2",
+              "name": "Google Business Profile",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Ordena ficha Google (horarios, fotos, link)."
+            },
+            {
+              "id": "viz-app-03-gbp-checklist-3",
+              "name": "WhatsApp",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Avisa al cliente que la presencia quedó lista."
+            },
+            {
+              "id": "viz-app-03-gbp-checklist-4",
+              "name": "Carpeta clientes/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 600,
+              "disabled": true,
+              "notes": "Qué hace: Guarda URL, checklist GBP y entregables."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook GBP",
+              "to": "Checklist GBP",
+              "index": 0
+            },
+            {
+              "from": "Checklist GBP",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Checklist GBP",
+              "to": "Cursor · creador-de-landings",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador-de-landings",
+              "to": "Vercel / Netlify",
+              "index": 0
+            },
+            {
+              "from": "Vercel / Netlify",
+              "to": "Google Business Profile",
+              "index": 0
+            },
+            {
+              "from": "Google Business Profile",
+              "to": "WhatsApp",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp",
+              "to": "Carpeta clientes/",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/07-presencia-digital/workflows/04-entrega-cliente.json",
+          "name": "Presencia · entrega al cliente",
+          "etapa": "Entregar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-07d",
+              "name": "Webhook Entrega",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-07d",
+              "name": "Mensaje entrega",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-07d",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-04-entrega-cliente-0",
+              "name": "Cursor · creador-de-landings",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Crea la landing/HTML del negocio."
+            },
+            {
+              "id": "viz-app-04-entrega-cliente-1",
+              "name": "Vercel / Netlify",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Publica la web con URL viva."
+            },
+            {
+              "id": "viz-app-04-entrega-cliente-2",
+              "name": "Google Business Profile",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Ordena ficha Google (horarios, fotos, link)."
+            },
+            {
+              "id": "viz-app-04-entrega-cliente-3",
+              "name": "WhatsApp",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Avisa al cliente que la presencia quedó lista."
+            },
+            {
+              "id": "viz-app-04-entrega-cliente-4",
+              "name": "Carpeta clientes/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 600,
+              "disabled": true,
+              "notes": "Qué hace: Guarda URL, checklist GBP y entregables."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Entrega",
+              "to": "Mensaje entrega",
+              "index": 0
+            },
+            {
+              "from": "Mensaje entrega",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Mensaje entrega",
+              "to": "Cursor · creador-de-landings",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador-de-landings",
+              "to": "Vercel / Netlify",
+              "index": 0
+            },
+            {
+              "from": "Vercel / Netlify",
+              "to": "Google Business Profile",
+              "index": 0
+            },
+            {
+              "from": "Google Business Profile",
+              "to": "WhatsApp",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp",
+              "to": "Carpeta clientes/",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "count": 4
+    },
+    {
+      "id": "09-wasap-task-faq-citas",
+      "title": "Bot WhatsApp pymes",
+      "eje": "Atender",
+      "color": "#25d366",
+      "workflows": [
+        {
+          "file": "sistemas/09-wasap-task-faq-citas/workflows/01-entrada-meta.json",
+          "name": "Wasap FAQ · mensaje entrante",
+          "etapa": "Avisar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-09a",
+              "name": "Webhook Meta",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-09a",
+              "name": "Normalizar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-09a",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-01-entrada-meta-0",
+              "name": "WhatsApp · Meta Cloud API",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Canal de mensajes con el cliente."
+            },
+            {
+              "id": "viz-app-01-entrada-meta-1",
+              "name": "FAQ JSON del negocio",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Respuestas de horario, precio, dirección, servicios."
+            },
+            {
+              "id": "viz-app-01-entrada-meta-2",
+              "name": "Sheet / Cal.com",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Agenda de citas solicitadas."
+            },
+            {
+              "id": "viz-app-01-entrada-meta-3",
+              "name": "WhatsApp equipo",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Handoff: avisa a una persona del local."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Meta",
+              "to": "Normalizar",
+              "index": 0
+            },
+            {
+              "from": "Normalizar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Normalizar",
+              "to": "WhatsApp · Meta Cloud API",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp · Meta Cloud API",
+              "to": "FAQ JSON del negocio",
+              "index": 0
+            },
+            {
+              "from": "FAQ JSON del negocio",
+              "to": "Sheet / Cal.com",
+              "index": 0
+            },
+            {
+              "from": "Sheet / Cal.com",
+              "to": "WhatsApp equipo",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/09-wasap-task-faq-citas/workflows/02-intent-router.json",
+          "name": "Wasap FAQ · detectar intención",
+          "etapa": "Procesar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-09b",
+              "name": "Webhook Intent",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-09b",
+              "name": "Router intent",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-09b",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-02-intent-router-0",
+              "name": "WhatsApp · Meta Cloud API",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Canal de mensajes con el cliente."
+            },
+            {
+              "id": "viz-app-02-intent-router-1",
+              "name": "FAQ JSON del negocio",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Respuestas de horario, precio, dirección, servicios."
+            },
+            {
+              "id": "viz-app-02-intent-router-2",
+              "name": "Sheet / Cal.com",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Agenda de citas solicitadas."
+            },
+            {
+              "id": "viz-app-02-intent-router-3",
+              "name": "WhatsApp equipo",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Handoff: avisa a una persona del local."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Intent",
+              "to": "Router intent",
+              "index": 0
+            },
+            {
+              "from": "Router intent",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Router intent",
+              "to": "WhatsApp · Meta Cloud API",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp · Meta Cloud API",
+              "to": "FAQ JSON del negocio",
+              "index": 0
+            },
+            {
+              "from": "FAQ JSON del negocio",
+              "to": "Sheet / Cal.com",
+              "index": 0
+            },
+            {
+              "from": "Sheet / Cal.com",
+              "to": "WhatsApp equipo",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/09-wasap-task-faq-citas/workflows/03-responder-faq.json",
+          "name": "Wasap FAQ · responder pregunta",
+          "etapa": "Avisar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-09c",
+              "name": "Webhook FAQ",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-09c",
+              "name": "Responder FAQ",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-09c",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-03-responder-faq-0",
+              "name": "WhatsApp · Meta Cloud API",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Canal de mensajes con el cliente."
+            },
+            {
+              "id": "viz-app-03-responder-faq-1",
+              "name": "FAQ JSON del negocio",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Respuestas de horario, precio, dirección, servicios."
+            },
+            {
+              "id": "viz-app-03-responder-faq-2",
+              "name": "Sheet / Cal.com",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Agenda de citas solicitadas."
+            },
+            {
+              "id": "viz-app-03-responder-faq-3",
+              "name": "WhatsApp equipo",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Handoff: avisa a una persona del local."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook FAQ",
+              "to": "Responder FAQ",
+              "index": 0
+            },
+            {
+              "from": "Responder FAQ",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Responder FAQ",
+              "to": "WhatsApp · Meta Cloud API",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp · Meta Cloud API",
+              "to": "FAQ JSON del negocio",
+              "index": 0
+            },
+            {
+              "from": "FAQ JSON del negocio",
+              "to": "Sheet / Cal.com",
+              "index": 0
+            },
+            {
+              "from": "Sheet / Cal.com",
+              "to": "WhatsApp equipo",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/09-wasap-task-faq-citas/workflows/04-agendar-cita.json",
+          "name": "Wasap FAQ · pedir cita",
+          "etapa": "Avisar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-09d",
+              "name": "Webhook Cita",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-09d",
+              "name": "Alta cita",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-09d",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-04-agendar-cita-0",
+              "name": "WhatsApp · Meta Cloud API",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Canal de mensajes con el cliente."
+            },
+            {
+              "id": "viz-app-04-agendar-cita-1",
+              "name": "FAQ JSON del negocio",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Respuestas de horario, precio, dirección, servicios."
+            },
+            {
+              "id": "viz-app-04-agendar-cita-2",
+              "name": "Sheet / Cal.com",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Agenda de citas solicitadas."
+            },
+            {
+              "id": "viz-app-04-agendar-cita-3",
+              "name": "WhatsApp equipo",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Handoff: avisa a una persona del local."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Cita",
+              "to": "Alta cita",
+              "index": 0
+            },
+            {
+              "from": "Alta cita",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Alta cita",
+              "to": "WhatsApp · Meta Cloud API",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp · Meta Cloud API",
+              "to": "FAQ JSON del negocio",
+              "index": 0
+            },
+            {
+              "from": "FAQ JSON del negocio",
+              "to": "Sheet / Cal.com",
+              "index": 0
+            },
+            {
+              "from": "Sheet / Cal.com",
+              "to": "WhatsApp equipo",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/09-wasap-task-faq-citas/workflows/05-handoff-humano.json",
+          "name": "Wasap FAQ · pasar a humano",
+          "etapa": "Avisar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-09e",
+              "name": "Webhook Handoff",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-09e",
+              "name": "Handoff",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-09e",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-05-handoff-humano-0",
+              "name": "WhatsApp · Meta Cloud API",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Canal de mensajes con el cliente."
+            },
+            {
+              "id": "viz-app-05-handoff-humano-1",
+              "name": "FAQ JSON del negocio",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Respuestas de horario, precio, dirección, servicios."
+            },
+            {
+              "id": "viz-app-05-handoff-humano-2",
+              "name": "Sheet / Cal.com",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Agenda de citas solicitadas."
+            },
+            {
+              "id": "viz-app-05-handoff-humano-3",
+              "name": "WhatsApp equipo",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 450,
+              "disabled": true,
+              "notes": "Qué hace: Handoff: avisa a una persona del local."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook Handoff",
+              "to": "Handoff",
+              "index": 0
+            },
+            {
+              "from": "Handoff",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Handoff",
+              "to": "WhatsApp · Meta Cloud API",
+              "index": 0
+            },
+            {
+              "from": "WhatsApp · Meta Cloud API",
+              "to": "FAQ JSON del negocio",
+              "index": 0
+            },
+            {
+              "from": "FAQ JSON del negocio",
+              "to": "Sheet / Cal.com",
+              "index": 0
+            },
+            {
+              "from": "Sheet / Cal.com",
+              "to": "WhatsApp equipo",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "count": 5
+    },
+    {
+      "id": "11-kdp-resumenes",
+      "title": "Libros / KDP",
+      "eje": "Producir",
+      "color": "#e8b84a",
+      "workflows": [
+        {
+          "file": "sistemas/11-kdp-resumenes/workflows/01-elegir-nicho.json",
+          "name": "KDP · elegir nicho",
+          "etapa": "Entrada",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-11a-elegir-nicho",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-11a-elegir-nicho",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-11a-elegir-nicho",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-01-elegir-nicho-0",
+              "name": "Cursor · libros a entender",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Resume el libro / arma material editorial."
+            },
+            {
+              "id": "viz-app-01-elegir-nicho-1",
+              "name": "Cursor · kdp_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Genera el listing KDP (título, blurb, keywords)."
+            },
+            {
+              "id": "viz-app-01-elegir-nicho-2",
+              "name": "Amazon KDP",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Publicación del ebook (manual o API después)."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · libros a entender",
+              "index": 0
+            },
+            {
+              "from": "Cursor · libros a entender",
+              "to": "Cursor · kdp_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · kdp_main",
+              "to": "Amazon KDP",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/11-kdp-resumenes/workflows/02-disparar-pipeline.json",
+          "name": "KDP · generar resumen",
+          "etapa": "Procesar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-11b-disparar-pipeline",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-11b-disparar-pipeline",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-11b-disparar-pipeline",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-02-disparar-pipeline-0",
+              "name": "Cursor · libros a entender",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Resume el libro / arma material editorial."
+            },
+            {
+              "id": "viz-app-02-disparar-pipeline-1",
+              "name": "Cursor · kdp_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Genera el listing KDP (título, blurb, keywords)."
+            },
+            {
+              "id": "viz-app-02-disparar-pipeline-2",
+              "name": "Amazon KDP",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Publicación del ebook (manual o API después)."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · libros a entender",
+              "index": 0
+            },
+            {
+              "from": "Cursor · libros a entender",
+              "to": "Cursor · kdp_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · kdp_main",
+              "to": "Amazon KDP",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/11-kdp-resumenes/workflows/03-listing-listo.json",
+          "name": "KDP · listing listo",
+          "etapa": "Entregar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-11c-listing-listo",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-11c-listing-listo",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-11c-listing-listo",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-03-listing-listo-0",
+              "name": "Cursor · libros a entender",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Resume el libro / arma material editorial."
+            },
+            {
+              "id": "viz-app-03-listing-listo-1",
+              "name": "Cursor · kdp_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Genera el listing KDP (título, blurb, keywords)."
+            },
+            {
+              "id": "viz-app-03-listing-listo-2",
+              "name": "Amazon KDP",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Publicación del ebook (manual o API después)."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · libros a entender",
+              "index": 0
+            },
+            {
+              "from": "Cursor · libros a entender",
+              "to": "Cursor · kdp_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · kdp_main",
+              "to": "Amazon KDP",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "count": 3
+    },
+    {
+      "id": "12-linkedin-ghostwriter",
+      "title": "LinkedIn ghostwriter",
+      "eje": "Producir",
+      "color": "#4aa3e8",
+      "workflows": [
+        {
+          "file": "sistemas/12-linkedin-ghostwriter/workflows/01-brief-mes.json",
+          "name": "LinkedIn · brief del mes",
+          "etapa": "Entrada",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-12a-brief-mes",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-12a-brief-mes",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-12a-brief-mes",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-01-brief-mes-0",
+              "name": "Cursor · generar_posts.py",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Escribe el lote de posts del mes."
+            },
+            {
+              "id": "viz-app-01-brief-mes-1",
+              "name": "Carpeta posts_generados/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Guarda los textos listos para publicar."
+            },
+            {
+              "id": "viz-app-01-brief-mes-2",
+              "name": "LinkedIn (después)",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Publicación manual o API más adelante."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · generar_posts.py",
+              "index": 0
+            },
+            {
+              "from": "Cursor · generar_posts.py",
+              "to": "Carpeta posts_generados/",
+              "index": 0
+            },
+            {
+              "from": "Carpeta posts_generados/",
+              "to": "LinkedIn (después)",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/12-linkedin-ghostwriter/workflows/02-disparar-posts.json",
+          "name": "LinkedIn · generar posts",
+          "etapa": "Procesar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-12b-disparar-posts",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-12b-disparar-posts",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-12b-disparar-posts",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-02-disparar-posts-0",
+              "name": "Cursor · generar_posts.py",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Escribe el lote de posts del mes."
+            },
+            {
+              "id": "viz-app-02-disparar-posts-1",
+              "name": "Carpeta posts_generados/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Guarda los textos listos para publicar."
+            },
+            {
+              "id": "viz-app-02-disparar-posts-2",
+              "name": "LinkedIn (después)",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Publicación manual o API más adelante."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · generar_posts.py",
+              "index": 0
+            },
+            {
+              "from": "Cursor · generar_posts.py",
+              "to": "Carpeta posts_generados/",
+              "index": 0
+            },
+            {
+              "from": "Carpeta posts_generados/",
+              "to": "LinkedIn (después)",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/12-linkedin-ghostwriter/workflows/03-pack-listo.json",
+          "name": "LinkedIn · pack listo",
+          "etapa": "Entregar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-12c-pack-listo",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-12c-pack-listo",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-12c-pack-listo",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-03-pack-listo-0",
+              "name": "Cursor · generar_posts.py",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Escribe el lote de posts del mes."
+            },
+            {
+              "id": "viz-app-03-pack-listo-1",
+              "name": "Carpeta posts_generados/",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Guarda los textos listos para publicar."
+            },
+            {
+              "id": "viz-app-03-pack-listo-2",
+              "name": "LinkedIn (después)",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Publicación manual o API más adelante."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · generar_posts.py",
+              "index": 0
+            },
+            {
+              "from": "Cursor · generar_posts.py",
+              "to": "Carpeta posts_generados/",
+              "index": 0
+            },
+            {
+              "from": "Carpeta posts_generados/",
+              "to": "LinkedIn (después)",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "count": 3
+    },
+    {
+      "id": "13-creador-contenido",
+      "title": "Creador de contenido",
+      "eje": "Producir",
+      "color": "#ff7a59",
+      "workflows": [
+        {
+          "file": "sistemas/13-creador-contenido/workflows/01-nuevo-lote.json",
+          "name": "Contenido · nuevo lote",
+          "etapa": "Entrada",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-13a-nuevo-lote",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-13a-nuevo-lote",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-13a-nuevo-lote",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-01-nuevo-lote-0",
+              "name": "Cursor · creador_imagenes_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Genera el lote (PNG/GIF/video mock)."
+            },
+            {
+              "id": "viz-app-01-nuevo-lote-1",
+              "name": "MOCK_KLING / Kling API",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Animación de escenas (mock ahora)."
+            },
+            {
+              "id": "viz-app-01-nuevo-lote-2",
+              "name": "manifest.json",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Lista de archivos generados en output/."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · creador_imagenes_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador_imagenes_main",
+              "to": "MOCK_KLING / Kling API",
+              "index": 0
+            },
+            {
+              "from": "MOCK_KLING / Kling API",
+              "to": "manifest.json",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/13-creador-contenido/workflows/02-disparar-pipeline.json",
+          "name": "Contenido · generar imágenes",
+          "etapa": "Procesar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-13b-disparar-pipeline",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-13b-disparar-pipeline",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-13b-disparar-pipeline",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-02-disparar-pipeline-0",
+              "name": "Cursor · creador_imagenes_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Genera el lote (PNG/GIF/video mock)."
+            },
+            {
+              "id": "viz-app-02-disparar-pipeline-1",
+              "name": "MOCK_KLING / Kling API",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Animación de escenas (mock ahora)."
+            },
+            {
+              "id": "viz-app-02-disparar-pipeline-2",
+              "name": "manifest.json",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Lista de archivos generados en output/."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · creador_imagenes_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador_imagenes_main",
+              "to": "MOCK_KLING / Kling API",
+              "index": 0
+            },
+            {
+              "from": "MOCK_KLING / Kling API",
+              "to": "manifest.json",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/13-creador-contenido/workflows/03-manifest-listo.json",
+          "name": "Contenido · lote listo",
+          "etapa": "Entregar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-13c-manifest-listo",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-13c-manifest-listo",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-13c-manifest-listo",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-03-manifest-listo-0",
+              "name": "Cursor · creador_imagenes_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: Genera el lote (PNG/GIF/video mock)."
+            },
+            {
+              "id": "viz-app-03-manifest-listo-1",
+              "name": "MOCK_KLING / Kling API",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 150,
+              "disabled": true,
+              "notes": "Qué hace: Animación de escenas (mock ahora)."
+            },
+            {
+              "id": "viz-app-03-manifest-listo-2",
+              "name": "manifest.json",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 300,
+              "disabled": true,
+              "notes": "Qué hace: Lista de archivos generados en output/."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · creador_imagenes_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador_imagenes_main",
+              "to": "MOCK_KLING / Kling API",
+              "index": 0
+            },
+            {
+              "from": "MOCK_KLING / Kling API",
+              "to": "manifest.json",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/13-creador-contenido/workflows/04-video-telegram.json",
+          "name": "Contenido · video a Telegram",
+          "etapa": "Avisar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-13-vid-tg",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-13-vid",
+              "name": "Normalizar",
+              "type": "code",
+              "x": 260,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "http-13-runner",
+              "name": "Runner · video + Telegram",
+              "type": "httpRequest",
+              "x": 520,
+              "y": 0,
+              "disabled": false,
+              "notes": "Animado + personaje → MP4 a @yoryo321 (default sistema)"
+            },
+            {
+              "id": "rs-13-vid",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 780,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Normalizar",
+              "index": 0
+            },
+            {
+              "from": "Normalizar",
+              "to": "Runner · video + Telegram",
+              "index": 0
+            },
+            {
+              "from": "Runner · video + Telegram",
+              "to": "Respond",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "count": 4
+    },
+    {
+      "id": "14-videos-tiktok",
+      "title": "Videos TikTok",
+      "eje": "Producir",
+      "color": "#ff2d55",
+      "workflows": [
+        {
+          "file": "sistemas/14-videos-tiktok/workflows/01-nuevo-guion.json",
+          "name": "TikTok · nuevo guion",
+          "etapa": "Entrada",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-14a-tiktok-guion",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-14a-tiktok-guion",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-14a-tiktok-guion",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 780,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-14a-tiktok-guion-0",
+              "name": "Cursor · hooks-redes",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: ganchos y angles para TikTok."
+            },
+            {
+              "id": "viz-app-14a-tiktok-guion-1",
+              "name": "Cursor · guion-a-video",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 140,
+              "disabled": true,
+              "notes": "Qué hace: guion por escenas listo para render."
+            },
+            {
+              "id": "viz-app-14a-tiktok-guion-2",
+              "name": "Cursor · creador_imagenes_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 280,
+              "disabled": true,
+              "notes": "Qué hace: frames + MP4 vertical (9:16)."
+            },
+            {
+              "id": "viz-app-14a-tiktok-guion-3",
+              "name": "MOCK_KLING / Kling",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 420,
+              "disabled": true,
+              "notes": "Qué hace: anima escenas (mock sin API)."
+            },
+            {
+              "id": "viz-app-14a-tiktok-guion-4",
+              "name": "TikTok API (después)",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 560,
+              "disabled": true,
+              "notes": "Qué hace: publicar o programar el short."
+            },
+            {
+              "id": "http-14a-runner",
+              "name": "Runner · tiktok brief",
+              "type": "httpRequest",
+              "x": 520,
+              "y": 0,
+              "disabled": false,
+              "notes": "Escribe brief en creador de contenido/data/{slug}/inputs/tiktok-brief.json"
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Runner · tiktok brief",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · hooks-redes",
+              "index": 0
+            },
+            {
+              "from": "Cursor · hooks-redes",
+              "to": "Cursor · guion-a-video",
+              "index": 0
+            },
+            {
+              "from": "Cursor · guion-a-video",
+              "to": "Cursor · creador_imagenes_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador_imagenes_main",
+              "to": "MOCK_KLING / Kling",
+              "index": 0
+            },
+            {
+              "from": "MOCK_KLING / Kling",
+              "to": "TikTok API (después)",
+              "index": 0
+            },
+            {
+              "from": "Runner · tiktok brief",
+              "to": "Respond",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/14-videos-tiktok/workflows/02-render-video.json",
+          "name": "TikTok · render video",
+          "etapa": "Procesar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-14b-tiktok-render",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-14b-tiktok-render",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-14b-tiktok-render",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-14b-tiktok-render-0",
+              "name": "Cursor · hooks-redes",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: ganchos y angles para TikTok."
+            },
+            {
+              "id": "viz-app-14b-tiktok-render-1",
+              "name": "Cursor · guion-a-video",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 140,
+              "disabled": true,
+              "notes": "Qué hace: guion por escenas listo para render."
+            },
+            {
+              "id": "viz-app-14b-tiktok-render-2",
+              "name": "Cursor · creador_imagenes_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 280,
+              "disabled": true,
+              "notes": "Qué hace: frames + MP4 vertical (9:16)."
+            },
+            {
+              "id": "viz-app-14b-tiktok-render-3",
+              "name": "MOCK_KLING / Kling",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 420,
+              "disabled": true,
+              "notes": "Qué hace: anima escenas (mock sin API)."
+            },
+            {
+              "id": "viz-app-14b-tiktok-render-4",
+              "name": "TikTok API (después)",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 560,
+              "disabled": true,
+              "notes": "Qué hace: publicar o programar el short."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · hooks-redes",
+              "index": 0
+            },
+            {
+              "from": "Cursor · hooks-redes",
+              "to": "Cursor · guion-a-video",
+              "index": 0
+            },
+            {
+              "from": "Cursor · guion-a-video",
+              "to": "Cursor · creador_imagenes_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador_imagenes_main",
+              "to": "MOCK_KLING / Kling",
+              "index": 0
+            },
+            {
+              "from": "MOCK_KLING / Kling",
+              "to": "TikTok API (después)",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/14-videos-tiktok/workflows/03-video-listo.json",
+          "name": "TikTok · video listo",
+          "etapa": "Entregar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-14c-tiktok-listo",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-14c-tiktok-listo",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-14c-tiktok-listo",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-14c-tiktok-listo-0",
+              "name": "Cursor · hooks-redes",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: ganchos y angles para TikTok."
+            },
+            {
+              "id": "viz-app-14c-tiktok-listo-1",
+              "name": "Cursor · guion-a-video",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 140,
+              "disabled": true,
+              "notes": "Qué hace: guion por escenas listo para render."
+            },
+            {
+              "id": "viz-app-14c-tiktok-listo-2",
+              "name": "Cursor · creador_imagenes_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 280,
+              "disabled": true,
+              "notes": "Qué hace: frames + MP4 vertical (9:16)."
+            },
+            {
+              "id": "viz-app-14c-tiktok-listo-3",
+              "name": "MOCK_KLING / Kling",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 420,
+              "disabled": true,
+              "notes": "Qué hace: anima escenas (mock sin API)."
+            },
+            {
+              "id": "viz-app-14c-tiktok-listo-4",
+              "name": "TikTok API (después)",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 560,
+              "disabled": true,
+              "notes": "Qué hace: publicar o programar el short."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · hooks-redes",
+              "index": 0
+            },
+            {
+              "from": "Cursor · hooks-redes",
+              "to": "Cursor · guion-a-video",
+              "index": 0
+            },
+            {
+              "from": "Cursor · guion-a-video",
+              "to": "Cursor · creador_imagenes_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador_imagenes_main",
+              "to": "MOCK_KLING / Kling",
+              "index": 0
+            },
+            {
+              "from": "MOCK_KLING / Kling",
+              "to": "TikTok API (después)",
+              "index": 0
+            }
+          ]
+        },
+        {
+          "file": "sistemas/14-videos-tiktok/workflows/04-publicar.json",
+          "name": "TikTok · publicar",
+          "etapa": "Avisar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "wh-14d-tiktok-publicar",
+              "name": "Webhook",
+              "type": "webhook",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-14d-tiktok-publicar",
+              "name": "Procesar",
+              "type": "code",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "rs-14d-tiktok-publicar",
+              "name": "Respond",
+              "type": "respondToWebhook",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "viz-app-14d-tiktok-publicar-0",
+              "name": "Cursor · hooks-redes",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 0,
+              "disabled": true,
+              "notes": "Qué hace: ganchos y angles para TikTok."
+            },
+            {
+              "id": "viz-app-14d-tiktok-publicar-1",
+              "name": "Cursor · guion-a-video",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 140,
+              "disabled": true,
+              "notes": "Qué hace: guion por escenas listo para render."
+            },
+            {
+              "id": "viz-app-14d-tiktok-publicar-2",
+              "name": "Cursor · creador_imagenes_main",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 280,
+              "disabled": true,
+              "notes": "Qué hace: frames + MP4 vertical (9:16)."
+            },
+            {
+              "id": "viz-app-14d-tiktok-publicar-3",
+              "name": "MOCK_KLING / Kling",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 420,
+              "disabled": true,
+              "notes": "Qué hace: anima escenas (mock sin API)."
+            },
+            {
+              "id": "viz-app-14d-tiktok-publicar-4",
+              "name": "TikTok API (después)",
+              "type": "httpRequest",
+              "x": 860,
+              "y": 560,
+              "disabled": true,
+              "notes": "Qué hace: publicar o programar el short."
+            }
+          ],
+          "connections": [
+            {
+              "from": "Webhook",
+              "to": "Procesar",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Respond",
+              "index": 0
+            },
+            {
+              "from": "Procesar",
+              "to": "Cursor · hooks-redes",
+              "index": 0
+            },
+            {
+              "from": "Cursor · hooks-redes",
+              "to": "Cursor · guion-a-video",
+              "index": 0
+            },
+            {
+              "from": "Cursor · guion-a-video",
+              "to": "Cursor · creador_imagenes_main",
+              "index": 0
+            },
+            {
+              "from": "Cursor · creador_imagenes_main",
+              "to": "MOCK_KLING / Kling",
+              "index": 0
+            },
+            {
+              "from": "MOCK_KLING / Kling",
+              "to": "TikTok API (después)",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "count": 4
+    },
+    {
+      "id": "15-ops-health",
+      "title": "Ops health",
+      "eje": "Operar",
+      "color": "#8b9aab",
+      "workflows": [
+        {
+          "file": "sistemas/15-ops-health/workflow.json",
+          "name": "Ops · healthcheck",
+          "etapa": "Operar",
+          "active": false,
+          "nodes": [
+            {
+              "id": "sched-ops-health",
+              "name": "Cada 15 min",
+              "type": "scheduleTrigger",
+              "x": 0,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "http-ops-health",
+              "name": "Runner health",
+              "type": "httpRequest",
+              "x": 280,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            },
+            {
+              "id": "code-ops-health",
+              "name": "Resumen",
+              "type": "code",
+              "x": 560,
+              "y": 0,
+              "disabled": false,
+              "notes": ""
+            }
+          ],
+          "connections": [
+            {
+              "from": "Cada 15 min",
+              "to": "Runner health",
+              "index": 0
+            },
+            {
+              "from": "Runner health",
+              "to": "Resumen",
+              "index": 0
+            }
+          ]
+        }
+      ],
+      "count": 1
+    }
+  ],
+  "cola": [
+    {
+      "file": "cola/01-ping/workflow.json",
+      "name": "Prueba · ping",
+      "nodes": 2
+    },
+    {
+      "file": "cola/03-wasap-faq/workflow.json",
+      "name": "Wasap · FAQ corto",
+      "nodes": 4
+    },
+    {
+      "file": "cola/04-audit-trigger/workflow.json",
+      "name": "Audit · disparo genérico",
+      "nodes": 3
+    },
+    {
+      "file": "cola/05-contenido-lote/workflow.json",
+      "name": "Contenido · lote genérico",
+      "nodes": 3
+    },
+    {
+      "file": "cola/08-cola-pedidos-wasap/workflows/01-nuevo-pedido.json",
+      "name": "Cola Wasap · nuevo pedido",
+      "nodes": 7
+    },
+    {
+      "file": "cola/08-cola-pedidos-wasap/workflows/02-cambiar-estado.json",
+      "name": "Cola Wasap · cambiar estado",
+      "nodes": 7
+    },
+    {
+      "file": "cola/08-cola-pedidos-wasap/workflows/03-avisar-cliente.json",
+      "name": "Cola Wasap · avisar cliente",
+      "nodes": 7
+    },
+    {
+      "file": "cola/08-cola-pedidos-wasap/workflows/04-alta-negocio.json",
+      "name": "Cola Wasap · alta del negocio",
+      "nodes": 7
+    },
+    {
+      "file": "cola/10-vertice-pdf-upsell/workflows/01-pedido-pdf.json",
+      "name": "Vértice · pedido PDF",
+      "nodes": 10
+    },
+    {
+      "file": "cola/10-vertice-pdf-upsell/workflows/02-brief-cursor.json",
+      "name": "Vértice · pedir PDF a Cursor",
+      "nodes": 9
+    },
+    {
+      "file": "cola/10-vertice-pdf-upsell/workflows/03-oferta-upsell.json",
+      "name": "Vértice · oferta de accesorio",
+      "nodes": 9
+    },
+    {
+      "file": "cola/10-vertice-pdf-upsell/workflows/04-log-upsell.json",
+      "name": "Vértice · registro del upsell",
+      "nodes": 9
+    }
+  ],
+  "ejes": [
+    "Captar",
+    "Diagnosticar",
+    "Atender",
+    "Publicar",
+    "Producir",
+    "Operar"
+  ],
+  "etapas": [
+    "Entrada",
+    "Procesar",
+    "Entregar",
+    "Avisar",
+    "Operar"
+  ]
+}

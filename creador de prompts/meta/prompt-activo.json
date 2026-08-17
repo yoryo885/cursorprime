@@ -1,23 +1,39 @@
 {
-  "version": 1,
+  "version": 4,
   "descripcion": "Prompt en refinamiento continuo. Cada mensaje del usuario lo mejora — no es una cola de pendientes.",
   "activo": {
-    "slug": "pdf-guion-video",
+    "slug": "matriz-mental-n8n",
     "tipo": "cursor",
-    "proyecto_destino": "creador-de-contenido",
-    "titulo": "PDF + guiones de video",
-    "version": 2
+    "proyecto_destino": "n8n",
+    "titulo": "Mostrar Matriz Mental de sistemas n8n",
+    "version": 2,
+    "ultima_mejora": "Celular + menos información, no saturar",
+    "ruta": "creador de prompts/data/matriz-mental-n8n/output/prompts.md"
   },
   "historial": [
     {
       "version": 1,
       "mensaje": "La parte PDF debería crear guiones para video, no solo PDF",
-      "cambio": "Prompt inicial en data/pdf-guion-video/output/"
+      "cambio": "Prompt inicial en data/pdf-guion-video/output/",
+      "slug": "pdf-guion-video"
     },
     {
       "version": 2,
       "mensaje": "No pendientes — cada mensaje mejora el prompt",
-      "cambio": "Flujo cambiado a mejora continua (prompt-activo.json); pendientes.json deprecado"
+      "cambio": "Flujo cambiado a mejora continua (prompt-activo.json); pendientes.json deprecado",
+      "slug": "pdf-guion-video"
+    },
+    {
+      "version": 3,
+      "mensaje": "En n8n hay un sistema que se llama matriz mental. Me lo puedes mostrar?",
+      "cambio": "Tema nuevo: slug matriz-mental-n8n. Vista HTML en n8n/matriz-mental/",
+      "slug": "matriz-mental-n8n"
+    },
+    {
+      "version": 4,
+      "mensaje": "Déjalo para que se vea en el celular y dame menos información. No me satures.",
+      "cambio": "Vista móvil: lista de 9 sistemas, un toque, sin tabla ni cola",
+      "slug": "matriz-mental-n8n"
     }
   ]
 }

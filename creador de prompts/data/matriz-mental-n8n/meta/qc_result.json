@@ -1,0 +1,10 @@
+{
+  "ok": true,
+  "passed": [
+    "01-matriz_mental.md",
+    "02-catlogo_n8n.md",
+    "03-sistemas_cursorprime.md",
+    "04-lienzo_de_workflows.md"
+  ],
+  "issues": []
+}

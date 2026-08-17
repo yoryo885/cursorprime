@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"/>
+  <meta name="theme-color" content="#0c1016"/>
+  <meta name="apple-mobile-web-app-capable" content="yes"/>
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent"/>
+  <title>Matriz Mental</title>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@500;700&family=Fraunces:opsz,wght@9..144,650&display=swap" rel="stylesheet"/>
+  <style>
+    :root {
+      --bg: #0c1016;
+      --card: #171e28;
+      --ink: #f2f6fa;
+      --muted: #8b9aab;
+      --line: #2a3542;
+      --accent: #3d9cf0;
+      --safe-t: env(safe-area-inset-top, 0px);
+      --safe-b: env(safe-area-inset-bottom, 0px);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { background: var(--bg); color: var(--ink); }
+    body {
+      font-family: "DM Sans", system-ui, sans-serif;
+      min-height: 100dvh;
+      padding: calc(18px + var(--safe-t)) 16px calc(28px + var(--safe-b));
+    }
+    h1 {
+      font-family: Fraunces, Georgia, serif;
+      font-size: 1.85rem;
+      line-height: 1.15;
+      margin-bottom: 18px;
+    }
+    .list { display: grid; gap: 10px; }
+    .sys {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      overflow: hidden;
+    }
+    .sys > button {
+      all: unset;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      width: 100%;
+      min-height: 56px;
+      padding: 14px 16px;
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+    .sys h2 { font-size: 1.05rem; font-weight: 700; }
+    .steps {
+      display: none;
+      padding: 0 16px 14px;
+      border-top: 1px solid var(--line);
+    }
+    .sys.open .steps { display: block; }
+    .wf {
+      all: unset;
+      display: block;
+      width: 100%;
+      min-height: 44px;
+      padding: 12px 0;
+      font-size: .95rem;
+      color: var(--ink);
+      cursor: pointer;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .wf + .wf { border-top: 1px solid var(--line); }
+    .nodes {
+      display: none;
+      padding: 0 0 8px 12px;
+      border-left: 2px solid var(--accent);
+      margin: 0 0 8px 4px;
+    }
+    .wf.open + .nodes { display: block; }
+    .nodes li {
+      list-style: none;
+      color: var(--muted);
+      font-size: .9rem;
+      padding: 6px 0;
+    }
+    .sheet {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(8,12,18,.72);
+      z-index: 4;
+      padding: calc(12px + var(--safe-t)) 12px calc(12px + var(--safe-b));
+    }
+    .sheet.on { display: flex; align-items: flex-end; }
+    .sheet .box {
+      background: var(--card);
+      border: 1px solid var(--line);
+      border-radius: 20px 20px 16px 16px;
+      padding: 18px 16px calc(16px + var(--safe-b));
+      width: 100%;
+      max-height: 78dvh;
+      overflow: auto;
+    }
+    .sheet h3 { font-size: 1.1rem; margin-bottom: 12px; }
+    .sheet ol { padding-left: 1.15em; }
+    .sheet li { margin: 8px 0; font-size: 1rem; }
+    .cerrar {
+      all: unset;
+      display: block;
+      margin-top: 16px;
+      text-align: center;
+      min-height: 48px;
+      line-height: 48px;
+      border-radius: 12px;
+      background: #121820;
+      border: 1px solid var(--line);
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h1>Matriz Mental</h1>
+  <div class="list" id="list"></div>
+  <div class="sheet" id="sheet">
+    <div class="box">
+      <h3 id="sheetTitle"></h3>
+      <ol id="sheetSteps"></ol>
+      <button class="cerrar" type="button" id="cerrar">Cerrar</button>
+    </div>
+  </div>
+  <script>
+    const shortName = (n) => n.replace(/^[^·]+·\s*/, "");
+    fetch("sistemas.json")
+      .then((r) => r.json())
+      .then((data) => {
+        const list = document.getElementById("list");
+        list.innerHTML = data.sistemas.map((s, i) => `
+          <article class="sys" data-i="${i}">
+            <button type="button" class="toggle">
+              <span class="dot" style="background:${s.color}"></span>
+              <h2>${s.title}</h2>
+            </button>
+            <div class="steps">
+              ${s.workflows.map((w, j) => `
+                <button type="button" class="wf" data-i="${i}" data-j="${j}">${shortName(w.name)}</button>
+              `).join("")}
+            </div>
+          </article>
+        `).join("");
+
+        list.addEventListener("click", (ev) => {
+          const toggle = ev.target.closest(".toggle");
+          if (toggle) {
+            toggle.closest(".sys").classList.toggle("open");
+            return;
+          }
+          const wfBtn = ev.target.closest(".wf");
+          if (!wfBtn) return;
+          const s = data.sistemas[+wfBtn.dataset.i];
+          const w = s.workflows[+wfBtn.dataset.j];
+          const nodes = (w.nodes || []).filter((n) => !n.disabled);
+          document.getElementById("sheetTitle").textContent = shortName(w.name);
+          document.getElementById("sheetSteps").innerHTML = nodes
+            .map((n) => `<li>${n.name}</li>`).join("");
+          document.getElementById("sheet").classList.add("on");
+        });
+
+        document.getElementById("cerrar").onclick = () =>
+          document.getElementById("sheet").classList.remove("on");
+        document.getElementById("sheet").addEventListener("click", (ev) => {
+          if (ev.target.id === "sheet") ev.currentTarget.classList.remove("on");
+        });
+      });
+  </script>
+</body>
+</html>

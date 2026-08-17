@@ -1,0 +1,30 @@
+{
+  "titulo": "Mostrar Matriz Mental de sistemas n8n",
+  "tipo": "cursor",
+  "proyecto_destino": "n8n",
+  "temas": [
+    "matriz mental",
+    "catálogo n8n",
+    "sistemas cursorprime",
+    "lienzo de workflows"
+  ],
+  "contexto": {
+    "audiencia": "Yoryo, dueño de cursorprime",
+    "tono": "claro y directo",
+    "estilo": "móvil, poco texto, sin saturar",
+    "idioma": "español",
+    "objetivo": "Mostrar la Matriz Mental en el celular: lista simple de sistemas, un toque, sin tabla ni explicación larga"
+  },
+  "notas": "Vista n8n/matriz-mental/index.html. Celular primero. No saturar: sin cola, sin IDs, sin lienzo técnico.",
+  "mejoras": [
+    {
+      "fecha": "2026-08-17",
+      "texto": "Pedido: En n8n hay un sistema que se llama matriz mental. Me lo puedes mostrar?"
+    },
+    {
+      "fecha": "2026-08-17",
+      "texto": "Déjalo para que se vea en el celular y dame menos información. No me satures."
+    }
+  ],
+  "variantes": 1
+}
