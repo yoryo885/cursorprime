@@ -1,0 +1,386 @@
+{
+  "name": "Matriz Mental",
+  "nodes": [
+    {
+      "parameters": {},
+      "id": "trigger-manual-mm",
+      "name": "Manual Trigger",
+      "type": "n8n-nodes-base.manualTrigger",
+      "typeVersion": 1,
+      "position": [0, 300]
+    },
+    {
+      "parameters": {
+        "assignments": {
+          "assignments": [
+            {
+              "id": "tema",
+              "name": "tema",
+              "value": "={{ $json.tema || 'ansiedad anticipatoria' }}",
+              "type": "string"
+            },
+            {
+              "id": "nicho",
+              "name": "nicho",
+              "value": "psicologia aplicada",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {}
+      },
+      "id": "topic-agent-mm",
+      "name": "1 · TopicAgent",
+      "type": "n8n-nodes-base.set",
+      "typeVersion": 3.4,
+      "position": [240, 300]
+    },
+    {
+      "parameters": {
+        "command": "=bash \"{{ $env.CURSORPRIME || '/workspace' }}/proyectos/n8n/scripts/matriz_mental_scout_y_producir.sh\" '{{ JSON.stringify({ tema: $json.tema }) }}'"
+      },
+      "id": "exec-pipeline-mm",
+      "name": "2 · Pipeline Python",
+      "type": "n8n-nodes-base.executeCommand",
+      "typeVersion": 1,
+      "position": [480, 300]
+    },
+    {
+      "parameters": {
+        "jsCode": "const topic = $('1 · TopicAgent').first().json;\nconst raw = $input.first().json;\nconst stdout = (raw.stdout || '').trim();\nconst lastLine = stdout.split('\\n').filter(Boolean).pop() || '{}';\nlet base = JSON.parse(lastLine);\nif (!base.ok) throw new Error(base.error || 'Pipeline falló');\nconst fs = require('fs');\nif (base.entrega_path && fs.existsSync(base.entrega_path)) {\n  const entrega = JSON.parse(fs.readFileSync(base.entrega_path, 'utf8'));\n  base.entrega = entrega;\n  base.titulo = entrega.titulo || base.titulo;\n  base.youtube = entrega.youtube || base.youtube;\n  base.archivos = entrega.archivos || base.archivos;\n  base.calidad_ok = entrega.calidad_ok;\n}\nconst dir = (base.entrega_path || '').replace('/output/entrega.json', '');\nfor (const [file, key] of [['captions.json','captions'],['hooks.json','hooks'],['thumbnail.json','thumbnail'],['guion.json','guion']]) {\n  const p = `${dir}/${file}`;\n  if (fs.existsSync(p)) base[key] = JSON.parse(fs.readFileSync(p, 'utf8'));\n}\nreturn [{ json: { ...base, topic } }];"
+      },
+      "id": "cargar-metadata-mm",
+      "name": "Cargar metadata pipeline",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [720, 300]
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=🎬 *Matriz Mental — QC previo a YouTube*\n\n*Título YT:* {{ $json.youtube.titulo }}\n*Hook:* {{ $json.hooks.principal || ($json.hooks.alternativas && $json.hooks.alternativas[0]) || '—' }}\n*Tags:* {{ ($json.youtube.tags || []).join(', ') }}\n*Categoría:* {{ $json.youtube.categoria_id }}\n\n*Video:* {{ $json.video_path }}\n*Thumbnail:* {{ $json.thumbnail_path }}\n\nAprobar: {{ $env.N8N_WEBHOOK_URL }}webhook/matriz-mental/qc/approve?slug={{ $json.slug }}\nRechazar: {{ $env.N8N_WEBHOOK_URL }}webhook/matriz-mental/qc/reject?slug={{ $json.slug }}",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "telegram-qc-mm",
+      "name": "Telegram QC",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [960, 300],
+      "credentials": {
+        "telegramApi": {
+          "id": "CONFIGURE_TELEGRAM",
+          "name": "Telegram — CONFIGURE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "matriz-mental/qc/approve",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "wait-qc-approve-mm",
+      "name": "Esperar QC approve",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [1200, 200],
+      "webhookId": "matriz-mental-qc-approve"
+    },
+    {
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict"
+          },
+          "conditions": [
+            {
+              "id": "approved",
+              "leftValue": "={{ $json.query?.slug || $json.slug }}",
+              "rightValue": "",
+              "operator": {
+                "type": "string",
+                "operation": "exists"
+              }
+            }
+          ],
+          "combinator": "and"
+        },
+        "options": {}
+      },
+      "id": "if-approved-mm",
+      "name": "¿QC aprobado?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2,
+      "position": [1440, 200]
+    },
+    {
+      "parameters": {
+        "filePath": "={{ $('Cargar metadata pipeline').item.json.archivos.video_oficial || $('Cargar metadata pipeline').item.json.video_path }}"
+      },
+      "id": "cargar-video-mm",
+      "name": "Cargar video MP4",
+      "type": "n8n-nodes-base.readBinaryFile",
+      "typeVersion": 1,
+      "position": [1680, 120]
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "upload",
+        "title": "={{ $('Cargar metadata pipeline').item.json.youtube.titulo || $('Cargar metadata pipeline').item.json.titulo }}",
+        "categoryId": "={{ $('Cargar metadata pipeline').item.json.youtube.categoria_id || '27' }}",
+        "options": {
+          "description": "={{ $('Cargar metadata pipeline').item.json.youtube.descripcion }}",
+          "privacyStatus": "={{ $env.YOUTUBE_PRIVACY || 'unlisted' }}",
+          "tags": "={{ $('Cargar metadata pipeline').item.json.youtube.tags }}"
+        }
+      },
+      "id": "upload-borrador-mm",
+      "name": "Upload borrador YouTube",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [1920, 120],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "CONFIGURE_YOUTUBE",
+          "name": "YouTube OAuth2 — CONFIGURE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEETS_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Matriz Mental",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "slug": "={{ $('Cargar metadata pipeline').item.json.slug }}",
+            "titulo_yt": "={{ $('Cargar metadata pipeline').item.json.youtube.titulo }}",
+            "tags": "={{ ($('Cargar metadata pipeline').item.json.youtube.tags || []).join(', ') }}",
+            "categoria": "={{ $('Cargar metadata pipeline').item.json.youtube.categoria_id }}",
+            "hook": "={{ $('Cargar metadata pipeline').item.json.hooks.principal }}",
+            "estado": "borrador_yt",
+            "url_borrador": "=https://youtu.be/{{ $json.id }}",
+            "entrega_path": "={{ $('Cargar metadata pipeline').item.json.entrega_path }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "sheets-borrador-mm",
+      "name": "Sheets · borrador",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [2160, 120],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CONFIGURE_SHEETS",
+          "name": "Google Sheets — CONFIGURE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "chatId": "={{ $env.TELEGRAM_CHAT_ID }}",
+        "text": "=✅ *Borrador YouTube listo*\n\n*{{ $('Cargar metadata pipeline').item.json.youtube.titulo }}*\nLink: https://youtu.be/{{ $('Upload borrador YouTube').item.json.id }}\n\nTags: {{ ($('Cargar metadata pipeline').item.json.youtube.tags || []).slice(0,5).join(', ') }}\nHook: {{ $('Cargar metadata pipeline').item.json.hooks.principal }}\n\nEstado: borrador ({{ $env.YOUTUBE_PRIVACY || 'unlisted' }})",
+        "additionalFields": {
+          "parse_mode": "Markdown"
+        }
+      },
+      "id": "telegram-borrador-mm",
+      "name": "Telegram borrador",
+      "type": "n8n-nodes-base.telegram",
+      "typeVersion": 1.2,
+      "position": [2400, 120],
+      "credentials": {
+        "telegramApi": {
+          "id": "CONFIGURE_TELEGRAM",
+          "name": "Telegram — CONFIGURE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "resource": "video",
+        "operation": "update",
+        "videoId": "={{ $('Upload borrador YouTube').item.json.id }}",
+        "updateFields": {
+          "privacyStatus": "public"
+        }
+      },
+      "id": "publicar-youtube-mm",
+      "name": "Publicar YouTube",
+      "type": "n8n-nodes-base.youTube",
+      "typeVersion": 1,
+      "position": [1680, 320],
+      "credentials": {
+        "youTubeOAuth2Api": {
+          "id": "CONFIGURE_YOUTUBE",
+          "name": "YouTube OAuth2 — CONFIGURE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEETS_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Matriz Mental",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "slug": "={{ $('Cargar metadata pipeline').item.json.slug }}",
+            "estado": "publicado",
+            "url_publico": "=https://youtu.be/{{ $('Upload borrador YouTube').item.json.id }}"
+          }
+        },
+        "options": {}
+      },
+      "id": "sheets-publico-mm",
+      "name": "Sheets · publicado",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1920, 320],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CONFIGURE_SHEETS",
+          "name": "Google Sheets — CONFIGURE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "httpMethod": "GET",
+        "path": "matriz-mental/qc/reject",
+        "responseMode": "lastNode",
+        "options": {}
+      },
+      "id": "wait-qc-reject-mm",
+      "name": "Esperar QC reject",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [1200, 480],
+      "webhookId": "matriz-mental-qc-reject"
+    },
+    {
+      "parameters": {
+        "operation": "appendOrUpdate",
+        "documentId": {
+          "__rl": true,
+          "value": "={{ $env.GOOGLE_SHEETS_ID }}",
+          "mode": "id"
+        },
+        "sheetName": {
+          "__rl": true,
+          "value": "Matriz Mental",
+          "mode": "name"
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "slug": "={{ $json.query?.slug || $json.slug }}",
+            "estado": "rechazado"
+          }
+        },
+        "options": {}
+      },
+      "id": "sheets-rechazado-mm",
+      "name": "Sheets · rechazado",
+      "type": "n8n-nodes-base.googleSheets",
+      "typeVersion": 4.5,
+      "position": [1440, 480],
+      "credentials": {
+        "googleSheetsOAuth2Api": {
+          "id": "CONFIGURE_SHEETS",
+          "name": "Google Sheets — CONFIGURE"
+        }
+      }
+    },
+    {
+      "parameters": {
+        "content": "## Matriz Mental — YouTube faceless\n\n**Canal:** Psicología aplicada\n\n**Flujo:** TopicAgent → Python (`matriz_mental_scout_y_producir.sh`) → metadata desde disco → Telegram QC → upload **borrador** (`YOUTUBE_PRIVACY`) → Sheets → Telegram link → webhook approve → **public** vía update.\n\n**Constitución:** n8n solo orquesta; Python produce el MP4.\n\n**NO confundir** con `n8n/matriz-mental/` (catálogo visual).",
+        "height": 420,
+        "width": 480,
+        "color": 4
+      },
+      "id": "sticky-mm",
+      "name": "Notas",
+      "type": "n8n-nodes-base.stickyNote",
+      "typeVersion": 1,
+      "position": [-200, 80]
+    }
+  ],
+  "connections": {
+    "Manual Trigger": {
+      "main": [[{ "node": "1 · TopicAgent", "type": "main", "index": 0 }]]
+    },
+    "1 · TopicAgent": {
+      "main": [[{ "node": "2 · Pipeline Python", "type": "main", "index": 0 }]]
+    },
+    "2 · Pipeline Python": {
+      "main": [[{ "node": "Cargar metadata pipeline", "type": "main", "index": 0 }]]
+    },
+    "Cargar metadata pipeline": {
+      "main": [[{ "node": "Telegram QC", "type": "main", "index": 0 }]]
+    },
+    "Telegram QC": {
+      "main": [[{ "node": "Esperar QC approve", "type": "main", "index": 0 }]]
+    },
+    "Esperar QC approve": {
+      "main": [[{ "node": "¿QC aprobado?", "type": "main", "index": 0 }]]
+    },
+    "¿QC aprobado?": {
+      "main": [
+        [
+          { "node": "Cargar video MP4", "type": "main", "index": 0 }
+        ],
+        [{ "node": "Sheets · rechazado", "type": "main", "index": 0 }]
+      ]
+    },
+    "Cargar video MP4": {
+      "main": [[{ "node": "Upload borrador YouTube", "type": "main", "index": 0 }]]
+    },
+    "Upload borrador YouTube": {
+      "main": [[{ "node": "Sheets · borrador", "type": "main", "index": 0 }]]
+    },
+    "Sheets · borrador": {
+      "main": [[{ "node": "Telegram borrador", "type": "main", "index": 0 }]]
+    },
+    "Telegram borrador": {
+      "main": [[{ "node": "Publicar YouTube", "type": "main", "index": 0 }]]
+    },
+    "Publicar YouTube": {
+      "main": [[{ "node": "Sheets · publicado", "type": "main", "index": 0 }]]
+    }
+  },
+  "pinData": {},
+  "settings": {
+    "executionOrder": "v1"
+  },
+  "staticData": null,
+  "tags": [],
+  "triggerCount": 0,
+  "meta": {
+    "templateCredsSetupCompleted": false
+  }
+}
